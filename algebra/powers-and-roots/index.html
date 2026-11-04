@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Степени и корни — урок с выкладками</title>
+<meta name="description" content="План урока на 90 минут: свойства степеней и корней с выводами, разбор записи x^n^n, ловушки, примеры, тренажёр и шпаргалка.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f6f8f7; --paper:#ffffff; --ink:#1d2a33; --muted:#5d6f7a; --line:#d8e2e7; --soft:#eef3f5;
+  --blue:#2c7da0; --green:#3a8c4a; --red:#c8384c; --amber:#a8650a; --violet:#6b4fa8;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --math:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12181c; --paper:#172026; --ink:#e4ecef; --muted:#93a5af; --line:#2c3a44; --soft:#1f2b33;
+  --blue:#5fb7dd; --green:#73c983; --red:#ff7a8a; --amber:#e0a458; --violet:#a58bdc;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:1020px;margin:0 auto;padding:22px 20px 72px}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.back{font:500 13px/1 var(--body);color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:22px}
+.back:hover{color:var(--blue)}
+.eyebrow{font:600 11px/1.3 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(27px,4.6vw,42px);line-height:1.1;margin:.32em 0 .34em;letter-spacing:-.012em;text-wrap:balance}
+.lede{font-size:17.5px;line-height:1.6;color:var(--muted);max-width:44em;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.chip{font:500 12.5px/1 var(--body);padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted)}
+nav.top{position:sticky;top:0;z-index:30;margin:0 -20px 34px;padding:9px 20px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.top::-webkit-scrollbar{display:none}
+nav.top a{flex:0 0 auto;font:500 13px/1 var(--body);padding:7px 11px;border-radius:999px;color:var(--muted);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+nav.top a:hover{background:var(--soft);color:var(--ink)}
+section{margin:0 0 48px}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(19px,2.5vw,25px);line-height:1.25;margin:0 0 14px;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .n{flex:0 0 auto;font:600 12px/1 var(--mono);color:var(--blue);letter-spacing:.08em;transform:translateY(-1px)}
+h3{font-size:17px;font-weight:600;margin:26px 0 8px;line-height:1.4}
+h4{font-size:15px;font-weight:600;margin:18px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:5px 0}
+small{font-size:13px;color:var(--muted)}
+.m,.eq,.rt{font-family:var(--math)}
+.m{font-size:1.05em}
+var{font-style:italic}
+sup,sub{font-size:.68em;line-height:0}
+sup sup{font-size:.86em}
+.eq{display:block;text-align:center;font-size:1.24em;line-height:1.55;margin:16px 0}
+.eqbox{display:block;text-align:center;font-family:var(--math);font-size:1.24em;line-height:1.55;margin:16px 0;padding:14px 12px;background:var(--soft);border-radius:10px}
+.eq .soft,.eqbox .soft{color:var(--muted);font-size:.78em}
+.hl{background:color-mix(in srgb,var(--amber) 18%,transparent);border-radius:3px;padding:0 .16em}
+.g{color:var(--green);font-weight:600}
+.r{color:var(--red);font-weight:600}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 19px;margin:16px 0}
+.box{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:14px 18px 16px;margin:16px 0}
+.box>.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:4px 7px;border-radius:5px;margin-bottom:7px}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.def{border-left-color:var(--blue)} .def>.tag{color:var(--blue);background:color-mix(in srgb,var(--blue) 13%,transparent)}
+.prop{border-left-color:var(--green)} .prop>.tag{color:var(--green);background:color-mix(in srgb,var(--green) 13%,transparent)}
+.ex{border-left-color:var(--amber)} .ex>.tag{color:var(--amber);background:color-mix(in srgb,var(--amber) 15%,transparent)}
+.trap{border-left-color:var(--red)} .trap>.tag{color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}
+.note{border-left-color:var(--violet)} .note>.tag{color:var(--violet);background:color-mix(in srgb,var(--violet) 13%,transparent)}
+.teacher{border:1.5px dashed var(--line);border-left:1.5px dashed var(--line);border-radius:12px;background:transparent;padding:13px 16px;margin:16px 0;font-size:15px;color:var(--muted)}
+.teacher>.tag{color:var(--muted);background:var(--soft)}
+.teacher b{color:var(--ink);font-weight:600}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:14px 0}
+table.spec{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+table.spec th,table.spec td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.spec thead th{font:600 10.5px/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+table.spec thead th .m,table.spec thead th var{text-transform:none;letter-spacing:0}
+table.spec tbody tr:last-child td{border-bottom:none}
+table.spec td.c,table.spec th.c{text-align:center}
+table.spec.narrow{min-width:0}
+@media (max-width:560px){
+  table.spec{font-size:14px}
+  table.spec th,table.spec td{padding:8px 10px}
+  .eq,.eqbox{font-size:1.12em}
+}
+table.spec .m{white-space:nowrap}
+details{border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--paper);margin:9px 0}
+summary{cursor:pointer;list-style:none;padding:11px 26px 11px 0;font-weight:600;position:relative;display:block}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";position:absolute;right:2px;top:12px;color:var(--muted);font-size:12px;transition:transform .18s}
+details[open] summary::after{transform:rotate(180deg)}
+summary .answer{float:right;margin-left:14px}
+details .body{padding:10px 0 8px;border-top:1px dashed var(--line)}
+details .body>:first-child{margin-top:8px}
+details .body>:last-child{margin-bottom:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.84em;line-height:1.16;margin:0 .14em;position:relative;top:-.05em}
+.frac>span:first-child{border-bottom:1.2px solid currentColor;padding:0 .26em}
+.frac>span:last-child{padding:0 .26em}
+.rt{white-space:nowrap}
+.rt .ix{font:italic .6em/1 var(--math);vertical-align:.62em;margin-right:-.03em}
+.rt .rd{border-top:1.2px solid currentColor;padding:.1em .15em 0 .05em}
+.grid{display:grid;gap:13px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:780px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.vis{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;margin:14px 0 6px;font-size:14px;color:var(--muted)}
+.vis .grp{display:flex;flex-direction:column;gap:6px}
+.vis .row{display:flex;gap:4px;flex-wrap:wrap}
+.vis b{width:27px;height:27px;border:1.5px solid var(--blue);border-radius:6px;display:grid;place-items:center;font:italic 600 15px/1 var(--math);color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.vis .op{font:600 20px/1 var(--math);color:var(--muted);padding-bottom:6px}
+.vis .cap{font-size:12px;color:var(--muted);font-family:var(--mono)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist li{position:relative;padding-left:28px;margin:0}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:6px;background:color-mix(in srgb,var(--green) 15%,transparent);color:var(--green);display:grid;place-items:center;font-size:12px;font-weight:700}
+.quiz .q{border-top:1px solid var(--line);padding:13px 0 4px}
+.quiz .q:first-of-type{border-top:none}
+.quiz .qt{font-weight:600;font-size:15.5px;margin:0 0 8px}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:7px}
+.quiz .opts button{font:500 14px/1.2 var(--body);padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:background .12s,border-color .12s}
+.quiz .opts button:hover:not([disabled]){border-color:var(--muted);background:var(--soft)}
+.quiz .opts button.ok{background:color-mix(in srgb,var(--green) 18%,transparent);border-color:var(--green);color:var(--green)}
+.quiz .opts button.no{background:color-mix(in srgb,var(--red) 14%,transparent);border-color:var(--red);color:var(--red)}
+.quiz .opts button[disabled]{cursor:default}
+.quiz .fb{font-size:13.5px;color:var(--muted);margin:7px 0 0;min-height:20px}
+.quiz .score{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-weight:600;font-size:15px}
+.shapka{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;margin:14px 0}
+.shapka .item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
+.shapka .item .f{font-family:var(--math);font-size:1.06em;line-height:1.5}
+.shapka .item .cond{display:block;font:400 11.5px/1.4 var(--body);color:var(--muted);margin-top:3px}
+.tasklist{counter-reset:t;list-style:none;padding:0;margin:8px 0 0}
+.tasklist li{counter-increment:t;position:relative;padding-left:30px;margin:9px 0;font-size:15.5px}
+.tasklist li::before{content:counter(t) ".";position:absolute;left:0;top:0;font:600 13px/1.7 var(--mono);color:var(--muted)}
+.answer{font-family:var(--mono);font-size:14.5px;color:var(--green)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0 0}
+.steps li{counter-increment:s;position:relative;padding-left:32px;margin:7px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--muted);display:grid;place-items:center;font:600 11px/1 var(--mono)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+@media print{
+  nav.top,.back{display:none}
+  body{background:#fff;color:#000;font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  section{break-inside:avoid-page;margin-bottom:22px}
+  details{border:none;padding:0}
+  details .body{display:block!important}
+  summary::after{display:none}
+  .quiz{display:none}
+  .box,.card,.tw,.shapka .item{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a class="back" href="../../">← Все примеры</a>
+
+<header>
+  <div class="eyebrow">Алгебра · 9–11 класс · урок-конструктор</div>
+  <h1>Степени и корни: одна идея вместо пятнадцати формул</h1>
+  <p class="lede">План урока на 90 минут, все свойства с выводами «на пальцах», разбор записи <span class="m"><var>x</var><sup><var>n</var><sup><var>n</var></sup></sup></span> и 16 задач с ответами. Сначала — как объяснять, потом — что записывать в тетрадь.</p>
+  <div class="chips">
+    <span class="chip">90 минут</span>
+    <span class="chip">15 свойств</span>
+    <span class="chip">16 задач</span>
+    <span class="chip">10 ловушек</span>
+    <span class="chip">тренажёр с проверкой</span>
+  </div>
+</header>
+
+<nav class="top" aria-label="Разделы урока">
+  <a href="#plan">План</a>
+  <a href="#warmup">Разминка</a>
+  <a href="#degree">Степень</a>
+  <a href="#main-rule">Главное свойство</a>
+  <a href="#table">Свод свойств</a>
+  <a href="#traps">Ловушки</a>
+  <a href="#xn">Запись <span class="m"><var>x</var><sup><var>n</var><sup><var>n</var></sup></sup></span></a>
+  <a href="#roots">Корни</a>
+  <a href="#bridge">Дробная степень</a>
+  <a href="#root-props">Свойства корней</a>
+  <a href="#examples">Примеры</a>
+  <a href="#practice">Практика</a>
+  <a href="#cheatsheet">Шпаргалка</a>
+  <a href="#method">Методика</a>
+</nav>
+
+<!-- ============ 1. ПАСПОРТ ============ -->
+<section id="plan">
+  <h2><span class="n">01</span> Паспорт урока</h2>
+
+  <div class="tw">
+    <table class="spec narrow">
+      <tbody>
+        <tr><th style="width:30%">Тема</th><td>Степень с целым и дробным показателем. Арифметический корень <span class="m"><var>n</var></span>-й степени</td></tr>
+        <tr><th>Класс</th><td>9–11. В 9-м — основная программа, в 10–11 — повторение и выход на дробные показатели</td></tr>
+        <tr><th>Время</th><td>90 минут (легко режется на два урока по 45)</td></tr>
+        <tr><th>Формат</th><td>вопрос → гипотеза ученика → проверка на числах → вывод формулы → задача</td></tr>
+        <tr><th>Опора</th><td>определение степени с натуральным показателем, действия с дробями, квадратный корень</td></tr>
+        <tr><th>Главный результат</th><td>ученик выводит свойства сам и не путает <span class="m">(<var>x</var><sup><var>n</var></sup>)<sup><var>n</var></sup></span>, <span class="m"><var>x</var><sup><var>n</var><sup><var>n</var></sup></sup></span> и <span class="m"><var>x</var><sup><var>n</var></sup>·<var>x</var><sup><var>n</var></sup></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Три цели</h3>
+  <div class="grid g3">
+    <div class="card"><h4 style="margin-top:0">Предметная</h4><p style="margin:0">Сформулировать и доказать свойства степеней и корней, свободно переводить корень в дробную степень и обратно.</p></div>
+    <div class="card"><h4 style="margin-top:0">Метапредметная</h4><p style="margin:0">Видеть за формулой действие: умножение степеней — это сложение показателей. Любую формулу проверять на числах.</p></div>
+    <div class="card"><h4 style="margin-top:0">Личностная</h4><p style="margin:0">Не зубрить список, а держать в голове одну идею и два исключения. Ошибка — это информация, а не приговор.</p></div>
+  </div>
+
+  <h3>Что ученик унесёт с урока</h3>
+  <ul class="checklist">
+    <li>объяснит, почему <span class="m"><var>a</var><sup>0</sup> = 1</span>, не подглядывая в конспект;</li>
+    <li>выведет <span class="m"><var>a</var><sup><var>m</var></sup>·<var>a</var><sup><var>n</var></sup> = <var>a</var><sup><var>m</var>+<var>n</var></sup></span>, просто считая множители;</li>
+    <li>посчитает <span class="m">8<sup>2/3</sup></span> и <span class="m">27<sup>−1/3</sup></span> в уме;</li>
+    <li>отличит <span class="m">(<var>x</var><sup>3</sup>)<sup>2</sup></span> от <span class="m"><var>x</var><sup>3<sup>2</sup></sup></span> и скажет, где какая цифра;</li>
+    <li>назовёт условие, при котором <span class="m">√(<var>ab</var>) = √<var>a</var>·√<var>b</var></span>;</li>
+    <li>упростит <span class="m">√50</span> и <span class="m">∛16</span> без калькулятора.</li>
+  </ul>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0"><b>Дифференциация.</b> Слабый ученик: блоки 02–05, 07, 09 и 15 — этого достаточно для школьной программы. Сильный: добавляйте блок 08 целиком и «тонкость с отрицательным основанием» в блоке 10. Если до урока осталось 45 минут, берите 04, 05, 08 (только первый разбор), 09, 10 и 15.</p>
+  </div>
+</section>
+
+<!-- ============ 2. ТАЙМИНГ ============ -->
+<section id="timing">
+  <h2><span class="n">02</span> План по минутам</h2>
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th class="c" style="width:76px">Минуты</th><th style="width:31%">Этап</th><th>Что происходит</th></tr></thead>
+      <tbody>
+        <tr><td class="c">0–5</td><td>Вход</td><td>Три вопроса «на интуицию». Ответы фиксируем на доске, не исправляя — к ним вернёмся.</td></tr>
+        <tr><td class="c">5–15</td><td>Степень</td><td>Определение, «этажерка из множителей», откуда берутся <span class="m"><var>a</var><sup>0</sup></span> и <span class="m"><var>a</var><sup>−<var>n</var></sup></span>.</td></tr>
+        <tr><td class="c">15–30</td><td>Одно свойство</td><td>Вывод умножения (считаем множители), деления, степени в степени. Формулы пишет ученик, не учитель.</td></tr>
+        <tr><td class="c">30–38</td><td>Свод</td><td>Таблица свойств + проговаривание условий: где <span class="m"><var>a</var> ≠ 0</span>, где <span class="m"><var>a</var> ≥ 0</span>.</td></tr>
+        <tr><td class="c">38–46</td><td>Ловушки</td><td>Шесть карточек «верно/неверно». Ученик объясняет, почему неправильно, а не просто угадывает.</td></tr>
+        <tr><td class="c">46–54</td><td>Запись <span class="m"><var>x</var><sup><var>n</var><sup><var>n</var></sup></sup></span></td><td>Три прочтения одной записи, башня степеней, когда они совпадают.</td></tr>
+        <tr><td class="c">54–64</td><td>Корень</td><td>Обратная операция, геометрия квадрата и куба, почему чётный корень из минуса не существует.</td></tr>
+        <tr><td class="c">64–74</td><td>Дробная степень</td><td>Мост «корень = 1/n». Главный момент урока: все старые правила продолжают работать.</td></tr>
+        <tr><td class="c">74–84</td><td>Свойства корней</td><td>Вывод через дробные степени, вынесение множителя, избавление от иррациональности.</td></tr>
+        <tr><td class="c">84–90</td><td>Практика и итог</td><td>Три задачи, ДЗ, вопрос на выход: «объясни <span class="m"><var>x</var><sup>0</sup> = 1</span> однокласснику».</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 3. РАЗМИНКА ============ -->
+<section id="warmup">
+  <h2><span class="n">03</span> Разминка: пять вопросов, которые ловят всех</h2>
+  <p>Цель — не проверить, а создать конфликт. Пусть ученик ответит вслух и защитит версию. Если ошибся — не поправляйте сразу: дайте посчитать на калькуляторе и удивиться.</p>
+
+  <details>
+    <summary><span class="m">2<sup>3</sup> · 2<sup>4</sup> = ?</span></summary>
+    <div class="body">
+      <p>Чаще всего отвечают <span class="m">2<sup>12</sup></span>. На самом деле <span class="m">2<sup>7</sup> = 128</span>: восемь множителей двойки, из них три и четыре — всего семь.</p>
+      <p>Проверка: <span class="m">8 · 16 = 128</span>. Вот и весь урок в одной строке.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="m">(2<sup>3</sup>)<sup>4</sup> = ?</span></summary>
+    <div class="body">
+      <p><span class="m">2<sup>12</sup> = 4096</span>. Здесь показатели <em>перемножаются</em>, потому что двойка берётся четыре раза по три штуки — всего двенадцать.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="m">2<sup>3</sup> + 2<sup>4</sup> = ?</span></summary>
+    <div class="body">
+      <p><span class="m">8 + 16 = 24</span>. Сложение степеней <span class="r">не складывает показатели</span>: <span class="m">2<sup>3</sup> + 2<sup>4</sup> ≠ 2<sup>7</sup></span>. Складывать можно только одинаковые слагаемые: <span class="m"><var>x</var><sup>3</sup> + <var>x</var><sup>3</sup> = 2<var>x</var><sup>3</sup></span>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="m">2<sup>0</sup> = ?</span> И почему?</summary>
+    <div class="body">
+      <p>Единица. Но «так принято» — плохой ответ. Хороший: смотрим на лесенку <span class="m">2<sup>4</sup>, 2<sup>3</sup>, 2<sup>2</sup>, 2<sup>1</sup></span> — каждый шаг вниз делит на 2. Значит следующий шаг даёт <span class="m">2 : 2 = 1</span>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="m">√9 · √4</span> и <span class="m">√(9 + 16)</span> — что больше?</summary>
+    <div class="body">
+      <p><span class="m">√9 · √4 = 3 · 2 = 6</span>, а <span class="m">√(9 + 16) = √25 = 5</span>. При этом <span class="m">√9 + √16 = 3 + 4 = 7</span> — и это тоже не 5.</p>
+      <p>Мораль: корень дружит с умножением, но <span class="r">не дружит со сложением</span>. <span class="m">√(<var>a</var> + <var>b</var>) ≠ √<var>a</var> + √<var>b</var></span>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Бонус: <span class="m">2<sup>3<sup>2</sup></sup> = ?</span></summary>
+    <div class="body">
+      <p><span class="m">2<sup>9</sup> = 512</span>, а не 64. Степень считается сверху вниз: сначала <span class="m">3<sup>2</sup> = 9</span>, потом <span class="m">2<sup>9</sup></span>. Подробно — в блоке 07.</p>
+    </div>
+  </details>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0">Запишите на доске два столбика: «как сказали» и «как на самом деле». К концу урока ученик сам перечеркнёт первый столбик — это сильнее любого объяснения.</p>
+  </div>
+</section>
+
+<!-- ============ 4. СТЕПЕНЬ ============ -->
+<section id="degree">
+  <h2><span class="n">04</span> Степень — это этажерка из множителей</h2>
+
+  <div class="box def">
+    <span class="tag">Определение</span>
+    <p><span class="m"><var>a</var><sup><var>n</var></sup> = <var>a</var> · <var>a</var> · … · <var>a</var></span> — произведение <span class="m"><var>n</var></span> одинаковых множителей, <span class="m"><var>n</var> ∈ ℕ</span>. Число <span class="m"><var>a</var></span> — основание, <span class="m"><var>n</var></span> — показатель.</p>
+    <p style="margin:0">Показатель считает <em>множители</em>, а не действия и не «сколько раз умножить на себя». Это разные вещи, и на этом ломается половина ошибок.</p>
+  </div>
+
+  <div class="vis">
+    <div class="grp"><div class="row"><b>2</b><b>2</b><b>2</b><b>2</b></div><span class="cap">2⁴ — четыре множителя</span></div>
+    <span class="op">=</span>
+    <div class="grp"><div class="row"><b>16</b></div><span class="cap">результат</span></div>
+  </div>
+
+  <h3>Лесенка вниз: откуда берутся нулевая и отрицательная степень</h3>
+  <p>Степень растёт на единицу, когда мы домножаем ещё на одно основание:</p>
+  <p class="eq"><var>a</var><sup><var>n</var>+1</sup> = <var>a</var><sup><var>n</var></sup> · <var>a</var></p>
+  <p>Читаем это правило справа налево: чтобы спуститься на этаж ниже, надо <em>разделить</em> на <span class="m"><var>a</var></span>. Продолжим лесенку ниже единицы показателя:</p>
+
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th class="c">Степень</th><th class="c">2⁴</th><th class="c">2³</th><th class="c">2²</th><th class="c">2¹</th><th class="c">2⁰</th><th class="c">2⁻¹</th><th class="c">2⁻²</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>Значение</b></td><td class="c">16</td><td class="c">8</td><td class="c">4</td><td class="c">2</td><td class="c">1</td><td class="c">1/2</td><td class="c">1/4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:14.5px;color:var(--muted)">Каждый шаг вправо — деление на 2. Никакого «прыжка» на нуле и минус первом нет: правило работает одинаково.</p>
+
+  <p class="eqbox"><var>a</var><sup>0</sup> = 1 &nbsp;(<var>a</var> ≠ 0), &nbsp;&nbsp; <var>a</var><sup>−<var>n</var></sup> = <span class="frac"><span>1</span><span><var>a</var><sup><var>n</var></sup></span></span> &nbsp;(<var>a</var> ≠ 0)</p>
+
+  <p>Формально это получается из деления: <span class="m"><var>a</var><sup>0</sup> = <var>a</var><sup><var>n</var>−<var>n</var></sup> = <span class="frac"><span><var>a</var><sup><var>n</var></sup></span><span><var>a</var><sup><var>n</var></sup></span></span> = 1</span>. То есть <span class="m"><var>a</var><sup>0</sup> = 1</span> — не договорённость, а следствие правила деления, если оно должно работать без исключений.</p>
+
+  <div class="box trap">
+    <span class="tag">Ловушка №1</span>
+    <p style="margin:0"><span class="m">2<sup>3</sup></span> — это <span class="g">8</span>, а не <span class="r">2 · 3 = 6</span>. Показатель не умножается на основание, он показывает количество множителей. Спросите ученика: «Три двойки перемножить или двойку взять три раза?» — и попросите перемножить вслух.</p>
+  </div>
+
+  <div class="box trap">
+    <span class="tag">Ловушка №2</span>
+    <p style="margin:0"><span class="m">2<sup>−3</sup> = <span class="frac"><span>1</span><span>8</span></span></span>, а не <span class="r">−8</span>. Минус в показателе — это <em>деление</em> (<span class="m">1 : 2 : 2 : 2</span>), а не смена знака результата.</p>
+  </div>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0">Проверка понимания за 20 секунд: «Сколько множителей в <span class="m"><var>x</var><sup>5</sup></span>? А чему равно <span class="m">3<sup>4</sup></span>? А <span class="m">3<sup>−1</sup></span>?» Если на последнем заминка — вернитесь к лесенке, не идите дальше.</p>
+  </div>
+</section>
+
+<!-- ============ 5. ГЛАВНОЕ СВОЙСТВО ============ -->
+<section id="main-rule">
+  <h2><span class="n">05</span> Главное свойство: умножение степеней — это сложение показателей</h2>
+
+  <p>Начнём с вопроса, а не с формулы. Умножаем <span class="m"><var>x</var><sup>2</sup></span> на <span class="m"><var>x</var><sup>3</sup></span>. Что происходит с показателями?</p>
+
+  <div class="vis">
+    <div class="grp"><div class="row"><b>x</b><b>x</b></div><span class="cap">x² — 2 множителя</span></div>
+    <span class="op">·</span>
+    <div class="grp"><div class="row"><b>x</b><b>x</b><b>x</b></div><span class="cap">x³ — 3 множителя</span></div>
+    <span class="op">=</span>
+    <div class="grp"><div class="row"><b>x</b><b>x</b><b>x</b><b>x</b><b>x</b></div><span class="cap">x⁵ — 5 множителей</span></div>
+  </div>
+
+  <p>Мы просто высыпали все иксы в одну кучу и пересчитали: <span class="m">2 + 3 = 5</span>. Никакого умножения показателей не было — было сложение, потому что множители <em>добавляются</em>.</p>
+
+  <div class="box prop">
+    <span class="tag">Свойство 1</span>
+    <p class="eq" style="margin:6px 0 8px"><var>a</var><sup><var>m</var></sup> · <var>a</var><sup><var>n</var></sup> = <var>a</var><sup><var>m</var> + <var>n</var></sup></p>
+    <p style="margin:0">Слева <span class="m"><var>m</var></span> множителей, справа ещё <span class="m"><var>n</var></span> — вместе <span class="m"><var>m</var> + <var>n</var></span>. Работает для любых целых показателей, лишь бы степени были определены.</p>
+  </div>
+
+  <p>Дальше всё выводится из этого одного правила — как ветки из ствола.</p>
+
+  <h3>Ветка 1. Деление — это вычитание показателей</h3>
+  <p>Делим <span class="m"><var>x</var><sup>5</sup></span> на <span class="m"><var>x</var><sup>2</sup></span>: пять иксов сверху, два снизу, два сокращаются.</p>
+  <p class="eq"><span class="frac"><span><var>x</var><sup>5</sup></span><span><var>x</var><sup>2</sup></span></span> = <span class="frac"><span><var>x</var>·<var>x</var>·<var>x</var>·<var>x</var>·<var>x</var></span><span><var>x</var>·<var>x</var></span></span> = <var>x</var><sup>3</sup> = <var>x</var><sup>5−2</sup></p>
+  <div class="box prop">
+    <span class="tag">Свойство 2</span>
+    <p class="eq" style="margin:6px 0 8px"><span class="frac"><span><var>a</var><sup><var>m</var></sup></span><span><var>a</var><sup><var>n</var></sup></span></span> = <var>a</var><sup><var>m</var> − <var>n</var></sup>, &nbsp;<var>a</var> ≠ 0</p>
+    <p style="margin:0">Именно из этого свойства при <span class="m"><var>m</var> = <var>n</var></span> получается <span class="m"><var>a</var><sup>0</sup> = 1</span>, а при <span class="m"><var>m</var> &lt; <var>n</var></span> — отрицательные показатели.</p>
+  </div>
+
+  <h3>Ветка 2. Степень в степени — показатели перемножаются</h3>
+  <p>Что такое <span class="m">(<var>x</var><sup>2</sup>)<sup>3</sup></span>? Это три скобки, в каждой по два икса. Раскрываем: <span class="m">(<var>x</var>·<var>x</var>)(<var>x</var>·<var>x</var>)(<var>x</var>·<var>x</var>)</span> — шесть множителей.</p>
+  <p class="eq">(<var>x</var><sup>2</sup>)<sup>3</sup> = <var>x</var><sup>2</sup>·<var>x</var><sup>2</sup>·<var>x</var><sup>2</sup> = <var>x</var><sup>2+2+2</sup> = <var>x</var><sup>6</sup> = <var>x</var><sup>2·3</sup></p>
+  <div class="box prop">
+    <span class="tag">Свойство 3</span>
+    <p class="eq" style="margin:6px 0 8px">(<var>a</var><sup><var>m</var></sup>)<sup><var>n</var></sup> = <var>a</var><sup><var>m</var>·<var>n</var></sup></p>
+    <p style="margin:0">Три раза по два — это шесть, а не пять и не девять. Сложение показателей внутри одной скобки и умножение — при возведении скобки в степень. Это два разных механизма, и их постоянно путают (см. блок 06).</p>
+  </div>
+
+  <h3>Ветка 3. Степень произведения и дроби</h3>
+  <p>В произведении множители можно переставлять как угодно, поэтому степень «раздаётся» каждому множителю:</p>
+  <p class="eq">(2<var>x</var>)<sup>3</sup> = (2<var>x</var>)(2<var>x</var>)(2<var>x</var>) = (2·2·2)(<var>x</var>·<var>x</var>·<var>x</var>) = 8<var>x</var><sup>3</sup></p>
+  <div class="box prop">
+    <span class="tag">Свойства 4–5</span>
+    <p class="eq" style="margin:6px 0 6px">(<var>ab</var>)<sup><var>n</var></sup> = <var>a</var><sup><var>n</var></sup><var>b</var><sup><var>n</var></sup>, &nbsp;&nbsp; <span class="frac"><span><var>a</var></span><span><var>b</var></span></span><sup><var>n</var></sup> = <span class="frac"><span><var>a</var><sup><var>n</var></sup></span><span><var>b</var><sup><var>n</var></sup></span></span></p>
+    <p style="margin:0">Во второй формуле обязательно <span class="m"><var>b</var> ≠ 0</span> — на ноль делить нельзя, и это условие останется с нами до конца урока.</p>
+  </div>
+
+  <h3>Шпаргалка на память: три действия — три операции</h3>
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th>Что делаем со степенями</th><th>Что делаем с показателями</th><th class="c">Пример</th></tr></thead>
+      <tbody>
+        <tr><td>Перемножаем</td><td><span class="g">складываем</span></td><td class="c"><span class="m">2<sup>3</sup>·2<sup>4</sup> = 2<sup>7</sup></span></td></tr>
+        <tr><td>Делим</td><td><span class="g">вычитаем</span></td><td class="c"><span class="m">2<sup>6</sup>:2<sup>2</sup> = 2<sup>4</sup></span></td></tr>
+        <tr><td>Возводим степень в степень</td><td><span class="g">умножаем</span></td><td class="c"><span class="m">(2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup></span></td></tr>
+        <tr><td>Извлекаем корень (скоро!)</td><td><span class="g">делим</span></td><td class="c"><span class="m">√(2<sup>6</sup>) = 2<sup>3</sup></span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Запомнить легко: <span class="hl">внутри скобки — сложение, снаружи — умножение</span>. И ещё: степень «любит» умножение и «не любит» сложение.</p>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0">Не показывайте третью формулу сразу. Спросите: «А чему равно <span class="m">(<var>x</var><sup>2</sup>)<sup>3</sup></span>? Объясни, не вспоминая правило». Ученик, который раскрыл скобки вручную и пересчитал иксы, формулу уже не забудет. Если же он уверенно говорит «<span class="m"><var>x</var><sup>5</sup></span>» — значит, он применил сложение там, где нужно умножение: это самая частая ошибка темы.</p>
+  </div>
+</section>
+
+<!-- ============ 6. СВОД ============ -->
+<section id="table">
+  <h2><span class="n">06</span> Свод: все свойства степеней с условиями</h2>
+  <p>Условия — не формальность. Каждая строка с ограничением придумана не для того, чтобы мучить, а потому что без неё формула врёт.</p>
+
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th style="width:26%">Свойство</th><th style="width:33%">Формула</th><th style="width:24%">Когда можно</th><th class="c">Пример</th></tr></thead>
+      <tbody>
+        <tr><td>Умножение</td><td class="m"><var>a</var><sup><var>m</var></sup>·<var>a</var><sup><var>n</var></sup> = <var>a</var><sup><var>m</var>+<var>n</var></sup></td><td>степени определены</td><td class="c m">2<sup>3</sup>·2<sup>4</sup> = 2<sup>7</sup></td></tr>
+        <tr><td>Деление</td><td class="m"><span class="frac"><span><var>a</var><sup><var>m</var></sup></span><span><var>a</var><sup><var>n</var></sup></span></span> = <var>a</var><sup><var>m</var>−<var>n</var></sup></td><td><span class="m"><var>a</var> ≠ 0</span></td><td class="c m">2<sup>6</sup>:2<sup>2</sup> = 2<sup>4</sup></td></tr>
+        <tr><td>Степень в степени</td><td class="m">(<var>a</var><sup><var>m</var></sup>)<sup><var>n</var></sup> = <var>a</var><sup><var>m</var><var>n</var></sup></td><td>целые <span class="m"><var>m</var>, <var>n</var></span></td><td class="c m">(2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup></td></tr>
+        <tr><td>Степень произведения</td><td class="m">(<var>ab</var>)<sup><var>n</var></sup> = <var>a</var><sup><var>n</var></sup><var>b</var><sup><var>n</var></sup></td><td>всегда</td><td class="c m">(2·5)<sup>2</sup> = 100</td></tr>
+        <tr><td>Степень дроби</td><td class="m">(<span class="frac"><span><var>a</var></span><span><var>b</var></span></span>)<sup><var>n</var></sup> = <span class="frac"><span><var>a</var><sup><var>n</var></sup></span><span><var>b</var><sup><var>n</var></sup></span></span></td><td><span class="m"><var>b</var> ≠ 0</span></td><td class="c m">(⅔)<sup>2</sup> = 4/9</td></tr>
+        <tr><td>Нулевая степень</td><td class="m"><var>a</var><sup>0</sup> = 1</td><td><span class="m"><var>a</var> ≠ 0</span></td><td class="c m">7<sup>0</sup> = 1</td></tr>
+        <tr><td>Отрицательная степень</td><td class="m"><var>a</var><sup>−<var>n</var></sup> = <span class="frac"><span>1</span><span><var>a</var><sup><var>n</var></sup></span></span></td><td><span class="m"><var>a</var> ≠ 0</span></td><td class="c m">2<sup>−3</sup> = 1/8</td></tr>
+        <tr><td>Дробная степень</td><td class="m"><var>a</var><sup><var>m</var>/<var>n</var></sup> = <span class="rt"><span class="ix">n</span>√<span class="rd">(<var>a</var><sup><var>m</var></sup>)</span></span></td><td><span class="m"><var>a</var> &gt; 0</span> в школьном курсе</td><td class="c m">8<sup>2/3</sup> = 4</td></tr>
+        <tr><td>Знак степени</td><td class="m">(−<var>a</var>)<sup><var>n</var></sup> = <var>a</var><sup><var>n</var></sup> при чётном <var>n</var>; <br> (−<var>a</var>)<sup><var>n</var></sup> = −<var>a</var><sup><var>n</var></sup> при нечётном <var>n</var></td><td>—</td><td class="c m">(−2)<sup>2</sup> = 4; <br> (−2)<sup>3</sup> = −8</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box note">
+    <span class="tag">Зачем условия</span>
+    <p style="margin:0">Уберите «<span class="m"><var>a</var> ≠ 0</span>» — и <span class="m">0<sup>−1</sup> = 1/0</span> перестанет существовать. Уберите «<span class="m"><var>a</var> &gt; 0</span>» в дробной степени — и получите <span class="m">√(−4)</span>, которого нет среди действительных чисел. Условие — это техника безопасности, а не бюрократия.</p>
+  </div>
+</section>
+
+<!-- ============ 7. ЛОВУШКИ ============ -->
+<section id="traps">
+  <h2><span class="n">07</span> Шесть ловушек, в которые попадают все</h2>
+  <p>Формат упражнения: показываете карточку, ученик говорит «верно» или «неверно» и объясняет. Угадывать бесполезно — нужен аргумент.</p>
+
+  <div class="grid g2">
+    <div class="box trap" style="margin:0">
+      <span class="tag">1 · Умножение или сложение</span>
+      <p style="margin:0 0 6px"><span class="m"><var>x</var><sup>2</sup> · <var>x</var><sup>3</sup> = <var>x</var><sup>6</sup></span> — <span class="r">неверно</span></p>
+      <p style="margin:0">Правильно <span class="m"><var>x</var><sup>5</sup></span>: множители складываются. Проверка на числах: <span class="m">4 · 8 = 32 = 2<sup>5</sup></span>, а не <span class="m">64</span>.</p>
+    </div>
+    <div class="box trap" style="margin:0">
+      <span class="tag">2 · Сложение степеней</span>
+      <p style="margin:0 0 6px"><span class="m"><var>x</var><sup>2</sup> + <var>x</var><sup>3</sup> = <var>x</var><sup>5</sup></span> — <span class="r">неверно</span></p>
+      <p style="margin:0">Складывать можно только одинаковые степени: <span class="m"><var>x</var><sup>3</sup> + <var>x</var><sup>3</sup> = 2<var>x</var><sup>3</sup></span>. Числа: <span class="m">8 + 16 = 24</span>, а <span class="m">2<sup>5</sup> = 32</span>.</p>
+    </div>
+    <div class="box trap" style="margin:0">
+      <span class="tag">3 · Коэффициент</span>
+      <p style="margin:0 0 6px"><span class="m">(2<var>x</var>)<sup>3</sup> = 2<var>x</var><sup>3</sup></span> — <span class="r">неверно</span></p>
+      <p style="margin:0">Правильно <span class="m">8<var>x</var><sup>3</sup></span>: двойка тоже стоит в кубе. <span class="m">(2<var>x</var>)<sup>3</sup> = 2<sup>3</sup><var>x</var><sup>3</sup></span>.</p>
+    </div>
+    <div class="box trap" style="margin:0">
+      <span class="tag">4 · Где минус</span>
+      <p style="margin:0 0 6px"><span class="m">−3<sup>2</sup> = 9</span> — <span class="r">неверно</span></p>
+      <p style="margin:0">Квадрат относится только к тройке: <span class="m">−3<sup>2</sup> = −9</span>, а <span class="m">(−3)<sup>2</sup> = 9</span>. Скобки меняют всё.</p>
+    </div>
+    <div class="box trap" style="margin:0">
+      <span class="tag">5 · Степень в степени</span>
+      <p style="margin:0 0 6px"><span class="m">(<var>x</var><sup>3</sup>)<sup>2</sup> = <var>x</var><sup>9</sup></span> — <span class="r">неверно</span></p>
+      <p style="margin:0">Правильно <span class="m"><var>x</var><sup>6</sup></span>: перемножаем, а не возводим в степень. Девять получилось бы из <span class="m"><var>x</var><sup>3<sup>2</sup></sup></span>.</p>
+    </div>
+    <div class="box trap" style="margin:0">
+      <span class="tag">6 · Башня</span>
+      <p style="margin:0 0 6px"><span class="m">2<sup>3<sup>2</sup></sup> = 64</span> — <span class="r">неверно</span></p>
+      <p style="margin:0">Сначала верх: <span class="m">3<sup>2</sup> = 9</span>, потом <span class="m">2<sup>9</sup> = 512</span>. Верхний этаж всегда главнее.</p>
+    </div>
+  </div>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0">Карточки 1, 2 и 5 — про одно и то же: ученик не различает три операции. Если он ошибся в двух из них, не идите дальше по плану: вернитесь к таблице «действие → операция» и попросите придумать по своему примеру на каждую строку.</p>
+  </div>
+</section>
+
+<!-- ============ 8. X^N^N ============ -->
+<section id="xn">
+  <h2><span class="n">08</span> Запись <span class="m"><var>x</var><sup><var>n</var><sup><var>n</var></sup></sup></span>: три разных смысла одной строчки</h2>
+
+  <p>Ваш пример — идеальная иллюстрация того, почему в математике скобки не роскошь. Строчка <span class="m"><var>x</var><sup><var>n</var><sup><var>n</var></sup></sup></span> без скобок читается неоднозначно, а три возможных прочтения дают три разных ответа.</p>
+
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th style="width:30%">Как прочитали</th><th style="width:30%">Формула</th><th class="c">При <span class="m"><var>x</var>=2, <var>n</var>=3</span></th><th class="c">Ответ</th></tr></thead>
+      <tbody>
+        <tr><td><b>A.</b> Башня: сначала верхний этаж</td><td class="m"><var>x</var><sup>(<var>n</var><sup><var>n</var></sup>)</sup></td><td class="c m">2<sup>(3<sup>3</sup>)</sup> = 2<sup>27</sup></td><td class="c"><b>134 217 728</b></td></tr>
+        <tr><td><b>B.</b> Степень в степени</td><td class="m">(<var>x</var><sup><var>n</var></sup>)<sup><var>n</var></sup> = <var>x</var><sup><var>n</var>·<var>n</var></sup> = <var>x</var><sup><var>n</var><sup>2</sup></sup></td><td class="c m">(2<sup>3</sup>)<sup>3</sup> = 2<sup>9</sup></td><td class="c"><b>512</b></td></tr>
+        <tr><td><b>C.</b> Произведение двух одинаковых степеней</td><td class="m"><var>x</var><sup><var>n</var></sup> · <var>x</var><sup><var>n</var></sup> = <var>x</var><sup><var>n</var>+<var>n</var></sup> = <var>x</var><sup>2<var>n</var></sup></td><td class="c m">2<sup>3</sup>·2<sup>3</sup> = 2<sup>6</sup></td><td class="c"><b>64</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box prop">
+    <span class="tag">Вывод по вашему примеру</span>
+    <p>Запись <span class="m"><var>x</var><sup><var>n</var><sup><var>n</var></sup></sup> = <var>x</var><sup>2<var>n</var></sup></span> <span class="g">верна ровно в прочтении C</span> — когда вы имеете в виду произведение двух одинаковых степеней <span class="m"><var>x</var><sup><var>n</var></sup> · <var>x</var><sup><var>n</var></sup></span>.</p>
+    <p style="margin:0">Если имелась в виду «степень в степени», то <span class="m">(<var>x</var><sup><var>n</var></sup>)<sup><var>n</var></sup> = <var>x</var><sup><var>n</var><sup>2</sup></sup></span>, и это совпадает с <span class="m"><var>x</var><sup>2<var>n</var></sup></span> только при <span class="m"><var>n</var><sup>2</sup> = 2<var>n</var></span>, то есть при <span class="m"><var>n</var> = 2</span> (или <span class="m"><var>n</var> = 0</span> при <span class="m"><var>x</var> ≠ 0</span>).</p>
+  </div>
+
+  <h3>Почему путаница незаметна</h3>
+  <p>Возьмите <span class="m"><var>n</var> = 2</span> — и оба варианта дают <span class="m"><var>x</var><sup>4</sup></span>, потому что <span class="m">2<sup>2</sup> = 2 · 2</span>. На «удобном» числе правило B и правило C неразличимы, и ошибка прячется до первого <span class="m"><var>n</var> = 3</span>.</p>
+
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th class="c"><span class="m"><var>n</var></span></th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><span class="m"><var>x</var><sup><var>n</var><sup>2</sup></sup></span> (B)</td><td class="c m"><var>x</var></td><td class="c m"><var>x</var><sup>4</sup></td><td class="c m"><var>x</var><sup>9</sup></td><td class="c m"><var>x</var><sup>16</sup></td><td class="c m"><var>x</var><sup>25</sup></td></tr>
+        <tr><td class="c"><span class="m"><var>x</var><sup>2<var>n</var></sup></span> (C)</td><td class="c m"><var>x</var><sup>2</sup></td><td class="c m"><var>x</var><sup>4</sup></td><td class="c m"><var>x</var><sup>6</sup></td><td class="c m"><var>x</var><sup>8</sup></td><td class="c m"><var>x</var><sup>10</sup></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Совпадение только в одной клетке — при <span class="m"><var>n</var> = 2</span>. Поэтому «проверил на двойке, значит верно» — не доказательство.</p>
+
+  <h3>Правило башни</h3>
+  <div class="box def">
+    <span class="tag">Порядок действий</span>
+    <p style="margin:0">Если степени записаны «стопкой» без скобок, они считаются <b>сверху вниз</b>: <span class="m"><var>a</var><sup><var>b</var><sup><var>c</var></sup></sup> = <var>a</var><sup>(<var>b</var><sup><var>c</var></sup>)</sup></span>. Сначала <span class="m"><var>b</var><sup><var>c</var></sup></span>, потом <span class="m"><var>a</var></span> в получившуюся степень.</p>
+  </div>
+  <p class="eq">2<sup>3<sup>2</sup></sup> = 2<sup>9</sup> = 512, &nbsp;&nbsp; но &nbsp; (2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup> = 64</p>
+  <p>Разница огромная: <span class="m">512</span> против <span class="m">64</span>. Одна пара скобок — восьмикратное расхождение.</p>
+
+  <div class="box note">
+    <span class="tag">Тонкость для 10–11 класса</span>
+    <p>Правило <span class="m">(<var>a</var><sup><var>m</var></sup>)<sup><var>n</var></sup> = <var>a</var><sup><var>m</var><var>n</var></sup></span> гарантированно работает, когда <span class="m"><var>a</var> &gt; 0</span>. С отрицательным основанием и дробными показателями оно может сломаться:</p>
+    <p class="eq" style="margin:8px 0"><span class="m">((−1)<sup>2</sup>)<sup>1/2</sup> = 1<sup>1/2</sup> = 1</span>, &nbsp;а&nbsp; <span class="m">(−1)<sup>2·1/2</sup> = (−1)<sup>1</sup> = −1</span></p>
+    <p style="margin:0">Поэтому в школьном курсе дробные степени определяют для <span class="m"><var>a</var> &gt; 0</span>, а «минус» выносят наружу: <span class="m">∛(−8) = −∛8 = −2</span>.</p>
+  </div>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0">Не спорьте о том, «как правильно писать». Дайте ученику лист и попросите расставить скобки так, чтобы получилось 64, 512 и 134 217 728. Он сам обнаружит, что без скобок запись неоднозначна, — и запомнит это навсегда.</p>
+  </div>
+</section>
+
+<!-- ============ 9. КОРНИ ============ -->
+<section id="roots">
+  <h2><span class="n">09</span> Корень — это обратная задача</h2>
+
+  <p>До сих пор мы собирали этажерку: знали основание и показатель, получали результат. Корень задаёт обратный вопрос: <em>какое число возвести в степень, чтобы получилось данное?</em></p>
+
+  <div class="grid g2">
+    <div class="card">
+      <h4 style="margin-top:0">Квадрат и площадь</h4>
+      <p style="margin:0">Квадрат со стороной <span class="m"><var>a</var></span> имеет площадь <span class="m"><var>a</var><sup>2</sup></span>. Обратно: если площадь <span class="m">25</span>, то сторона <span class="m">√25 = 5</span>. Корень «распаковывает» площадь в сторону.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Куб и объём</h4>
+      <p style="margin:0">Куб с ребром <span class="m"><var>a</var></span> имеет объём <span class="m"><var>a</var><sup>3</sup></span>. Если объём <span class="m">27</span>, ребро <span class="m">∛27 = 3</span>. Тут корень третьей степени.</p>
+    </div>
+  </div>
+
+  <div class="box def">
+    <span class="tag">Определение</span>
+    <p><span class="m"><span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span> = <var>b</var></span> означает, что <span class="m"><var>b</var><sup><var>n</var></sup> = <var>a</var></span> и <span class="m"><var>b</var> ≥ 0</span> (для чётного <span class="m"><var>n</var></span>). Это <b>арифметический</b> корень — по определению неотрицательный.</p>
+    <p style="margin:0">Для нечётного <span class="m"><var>n</var></span> знак <span class="m"><var>b</var></span> может быть любым: <span class="m">∛(−8) = −2</span>, потому что <span class="m">(−2)<sup>3</sup> = −8</span>.</p>
+  </div>
+
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th class="c">Запись</th><th class="c">√9</th><th class="c">√0</th><th class="c">√2</th><th class="c">∛8</th><th class="c">∛(−8)</th><th class="c">⁴√16</th><th class="c">√(−4)</th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>Значение</b></td><td class="c">3</td><td class="c">0</td><td class="c">≈ 1,414</td><td class="c">2</td><td class="c">−2</td><td class="c">2</td><td class="c"><span class="r">не существует</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Почему чётный корень из минуса не извлекается</h3>
+  <p>Квадрат любого действительного числа неотрицателен: <span class="m">(−3)<sup>2</sup> = 9</span>, <span class="m">3<sup>2</sup> = 9</span>. Отрицательных квадратов не бывает — значит, и числа, квадрат которого равен <span class="m">−4</span>, среди действительных нет. А вот куб минуса отрицателен, поэтому нечётный корень из минуса существует и сам отрицателен.</p>
+
+  <div class="box note">
+    <span class="tag">Тонкость со знаком</span>
+    <p style="margin:0">Уравнение <span class="m"><var>x</var><sup>2</sup> = 9</span> имеет <b>два</b> корня: <span class="m"><var>x</var> = ±3</span>. А запись <span class="m">√9</span> — это <b>одно</b> число, <span class="m">3</span>. Знак «±» появляется при решении уравнения, а не при извлечении корня. Это различие — источник половины ошибок в заданиях с модулем.</p>
+  </div>
+
+  <p>И сразу мостик к следующему блоку: корень можно записать степенью. <span class="m">√<var>x</var> = <var>x</var><sup>1/2</sup></span>, <span class="m">∛<var>x</var> = <var>x</var><sup>1/3</sup></span>. Тогда всё, что мы уже знаем о степенях, автоматически начнёт работать для корней.</p>
+</section>
+
+<!-- ============ 10. ДРОБНАЯ СТЕПЕНЬ ============ -->
+<section id="bridge">
+  <h2><span class="n">10</span> Мост: корень — это дробная степень</h2>
+
+  <p>Главный вопрос урока: а что если показатель — дробь? Что вообще значит <span class="m"><var>x</var><sup>1/2</sup></span>?</p>
+  <p>Ответ не придумывают — его <em>выводят</em> из желания сохранить уже известные правила. Мы хотим, чтобы правило сложения показателей работало и для дробей. Тогда:</p>
+  <p class="eq"><var>x</var><sup>1/2</sup> · <var>x</var><sup>1/2</sup> = <var>x</var><sup>1/2 + 1/2</sup> = <var>x</var><sup>1</sup> = <var>x</var></p>
+  <p>То есть <span class="m"><var>x</var><sup>1/2</sup></span> — это число, которое при умножении само на себя даёт <span class="m"><var>x</var></span>. Именно так определяется квадратный корень. Значит, <span class="m"><var>x</var><sup>1/2</sup> = √<var>x</var></span>. Не «по соглашению», а потому что иначе правило перестанет работать.</p>
+
+  <div class="box prop">
+    <span class="tag">Определение дробной степени</span>
+    <p class="eq" style="margin:6px 0 6px"><var>a</var><sup><var>m</var>/<var>n</var></sup> = (<span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span>)<sup><var>m</var></sup> = <span class="rt"><span class="ix">n</span>√<span class="rd">(<var>a</var><sup><var>m</var></sup>)</span></span> &nbsp;и&nbsp; <var>a</var><sup>1/<var>n</var></sup> = <span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span></p>
+    <p style="margin:0">Знаменатель показателя — это <b>степень корня</b>, числитель — <b>степень подкоренного выражения</b>. Читается как «корень <span class="m"><var>n</var></span>-й степени из <span class="m"><var>a</var></span> в степени <span class="m"><var>m</var></span>».</p>
+  </div>
+
+  <p>Проверим логику на числах. <span class="m">8<sup>1/3</sup></span> — число, куб которого равен 8. Это 2. И действительно <span class="m">∛8 = 2</span>. Теперь <span class="m">8<sup>2/3</sup></span>:</p>
+  <p class="eq">8<sup>2/3</sup> = (8<sup>1/3</sup>)<sup>2</sup> = 2<sup>2</sup> = 4 &nbsp;&nbsp;или&nbsp;&nbsp; 8<sup>2/3</sup> = <span class="rt"><span class="ix">3</span>√<span class="rd">(8<sup>2</sup>)</span></span> = <span class="rt"><span class="ix">3</span>√<span class="rd">64</span></span> = 4</p>
+  <p>Оба пути дают 4 — и это не совпадение, а следствие свойства <span class="m">(<var>a</var><sup><var>m</var></sup>)<sup><var>n</var></sup> = <var>a</var><sup><var>m</var><var>n</var></sup></span>. Практический совет: <span class="hl">сначала извлекайте корень, потом возводите в степень</span> — числа получаются меньше.</p>
+
+  <h3>Таблица, которую стоит проговорить вслух</h3>
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th class="c">Степень</th><th class="c">4<sup>1/2</sup></th><th class="c">27<sup>1/3</sup></th><th class="c">16<sup>3/4</sup></th><th class="c">32<sup>2/5</sup></th><th class="c">27<sup>−2/3</sup></th><th class="c">(1/8)<sup>−1/3</sup></th></tr></thead>
+      <tbody>
+        <tr><td class="c"><b>Значение</b></td><td class="c">2</td><td class="c">3</td><td class="c">8</td><td class="c">4</td><td class="c">1/9</td><td class="c">2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><small>Разбор последней: <span class="m">(1/8)<sup>−1/3</sup> = 8<sup>1/3</sup> = 2</span> — минус в показателе переворачивает дробь, а кубический корень из 8 равен 2.</small></p>
+
+  <h3>Зачем всё это нужно</h3>
+  <ul>
+    <li><b>Одна техника вместо двух.</b> Свойства степеней и свойства корней — это не два списка, а один. Корень стал частным случаем степени.</li>
+    <li><b>Проще считать.</b> <span class="m">√<var>x</var> · ∛<var>x</var> = <var>x</var><sup>1/2</sup>·<var>x</var><sup>1/3</sup> = <var>x</var><sup>5/6</sup></span> — в один шаг, без приведения корней к общему показателю.</li>
+    <li><b>Дорога дальше.</b> Показательная функция <span class="m"><var>y</var> = <var>a</var><sup><var>x</var></sup></span> определена для <em>любого</em> действительного <span class="m"><var>x</var></span>, и без дробных показателей её не построить. Это уже 10–11 класс и ЕГЭ.</li>
+  </ul>
+
+  <div class="box note">
+    <span class="tag">Если показатель совсем «произвольный»</span>
+    <p>Целыми и дробными показателями дело не ограничивается: бывает и <span class="m">2<sup>√2</sup></span>. Такую степень определяют через приближения — <span class="m">2<sup>1,4</sup>, 2<sup>1,41</sup>, 2<sup>1,414</sup>, …</span> — и берут предел. Все свойства степеней при этом сохраняются, но определение требует <span class="m"><var>a</var> &gt; 0</span>.</p>
+    <p style="margin:0">Отдельная странность: <span class="m">0<sup>0</sup></span> не определяют вообще, поэтому формула <span class="m"><var>a</var><sup>0</sup> = 1</span> всегда идёт с оговоркой <span class="m"><var>a</var> ≠ 0</span>.</p>
+  </div>
+
+  <div class="box note">
+    <span class="tag">Осторожно с минусом в основании</span>
+    <p style="margin:0">Для отрицательного <span class="m"><var>a</var></span> дробная степень — минное поле. <span class="m">(−8)<sup>1/3</sup> = −2</span> определить можно (нечётный корень), а <span class="m">(−8)<sup>2/6</sup></span> — нельзя, хотя показатель равен <span class="m">1/3</span>. Поэтому дробь <span class="m"><var>m</var>/<var>n</var></span> всегда сокращают, а в школьном курсе пишут <span class="m">(−<var>a</var>)<sup><var>m</var>/<var>n</var></sup> = (−1)<sup><var>m</var>/<var>n</var></sup>·<var>a</var><sup><var>m</var>/<var>n</var></sup></span> только после проверки знаменателя.</p>
+  </div>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0">Ключевая фраза урока: «Мы не придумываем новое правило — мы проверяем, какое обозначение не ломает старое». Спросите: «А чему должно быть равно <span class="m"><var>x</var><sup>1/3</sup> · <var>x</var><sup>1/3</sup> · <var>x</var><sup>1/3</sup></span>?» — и пусть выведет <span class="m">∛<var>x</var></span> сам.</p>
+  </div>
+</section>
+
+<!-- ============ 11. СВОЙСТВА КОРНЕЙ ============ -->
+<section id="root-props">
+  <h2><span class="n">11</span> Свойства корней — те же свойства, другая запись</h2>
+
+  <p>Каждое свойство корней выводится в одну строчку, если переписать корень дробной степенью. Ниже — формулы, короткие доказательства и то, как ими пользоваться на практике.</p>
+
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th style="width:31%">Свойство</th><th style="width:31%">Формула</th><th style="width:20%">Условия</th><th class="c">Пример</th></tr></thead>
+      <tbody>
+        <tr><td>Корень произведения</td><td class="m"><span class="rt"><span class="ix">n</span>√<span class="rd"><var>ab</var></span></span> = <span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span>·<span class="rt"><span class="ix">n</span>√<span class="rd"><var>b</var></span></span></td><td><span class="m"><var>a</var>, <var>b</var> ≥ 0</span></td><td class="c m">√(4·9) = 6</td></tr>
+        <tr><td>Корень дроби</td><td class="m"><span class="rt"><span class="ix">n</span>√<span class="rd"><span class="frac"><span><var>a</var></span><span><var>b</var></span></span></span></span> = <span class="frac"><span><span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span></span><span><span class="rt"><span class="ix">n</span>√<span class="rd"><var>b</var></span></span></span></span></td><td><span class="m"><var>a</var> ≥ 0, <var>b</var> &gt; 0</span></td><td class="c m">√(9/4) = 3/2</td></tr>
+        <tr><td>Корень степени</td><td class="m"><span class="rt"><span class="ix">n</span>√<span class="rd">(<var>a</var><sup><var>m</var></sup>)</span></span> = (<span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span>)<sup><var>m</var></sup></td><td><span class="m"><var>a</var> ≥ 0</span></td><td class="c m">√(2<sup>6</sup>) = 2<sup>3</sup> = 8</td></tr>
+        <tr><td>Корень из корня</td><td class="m"><span class="rt"><span class="ix">m</span>√<span class="rd"><span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span></span></span> = <span class="rt"><span class="ix">mn</span>√<span class="rd"><var>a</var></span></span></td><td><span class="m"><var>a</var> ≥ 0</span></td><td class="c m">√(∛64) = <span class="rt"><span class="ix">6</span>√<span class="rd">64</span></span> = 2</td></tr>
+        <tr><td>Корень в степени</td><td class="m">(<span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span>)<sup><var>n</var></sup> = <var>a</var></td><td><span class="m"><var>a</var> ≥ 0</span></td><td class="c m">(√7)<sup>2</sup> = 7</td></tr>
+        <tr><td>Степень под корнем</td><td class="m"><span class="rt"><span class="ix">n</span>√<span class="rd">(<var>a</var><sup><var>n</var></sup>)</span></span> = |<var>a</var>| (чётное <var>n</var>); = <var>a</var> (нечётное)</td><td>—</td><td class="c m">√((−3)<sup>2</sup>) = 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Почему это работает: три доказательства в одну строку</h3>
+  <div class="box prop">
+    <span class="tag">Вывод</span>
+    <p style="margin:0 0 6px"><b>Корень произведения:</b> <span class="m">(<var>ab</var>)<sup>1/<var>n</var></sup> = <var>a</var><sup>1/<var>n</var></sup><var>b</var><sup>1/<var>n</var></sup></span> — это свойство степени произведения.</p>
+    <p style="margin:0 0 6px"><b>Корень из корня:</b> <span class="m">(<var>a</var><sup>1/<var>n</var></sup>)<sup>1/<var>m</var></sup> = <var>a</var><sup>1/(<var>nm</var>)</sup></span> — показатели перемножились.</p>
+    <p style="margin:0"><b>Степень под корнем:</b> <span class="m"><span class="rt"><span class="ix">n</span>√<span class="rd">(<var>a</var><sup><var>n</var></sup>)</span></span> = (<var>a</var><sup><var>n</var></sup>)<sup>1/<var>n</var></sup> = <var>a</var><sup>1</sup> = <var>a</var></span> — но только если <span class="m"><var>a</var> ≥ 0</span>. Иначе получается <span class="m">|<var>a</var>|</span>, см. ловушку 2 ниже.</p>
+  </div>
+
+  <h3>Вынесение множителя из-под корня</h3>
+  <p>Полезно, когда надо упростить ответ. Ищем под корнем полный квадрат (или полный куб):</p>
+  <div class="grid g2">
+    <div class="card">
+      <p class="eq" style="margin:0 0 8px;font-size:1.15em">√50 = √(25·2) = √25·√2 = 5√2</p>
+      <p style="margin:0;font-size:14.5px;color:var(--muted)">25 — полный квадрат, выносим 5 наружу.</p>
+    </div>
+    <div class="card">
+      <p class="eq" style="margin:0 0 8px;font-size:1.15em">∛16 = ∛(8·2) = 2∛2</p>
+      <p style="margin:0;font-size:14.5px;color:var(--muted)">8 — полный куб, выносим 2 наружу.</p>
+    </div>
+  </div>
+  <p>Обратная операция — <b>внесение</b> множителя под корень: <span class="m">3√2 = √9·√2 = √18</span>. Так удобно сравнивать: <span class="m">2√3 = √12</span>, <span class="m">3√2 = √18</span>, значит <span class="m">2√3 &lt; 3√2</span>.</p>
+
+  <h3>Избавление от иррациональности в знаменателе</h3>
+  <p>Домножаем дробь так, чтобы внизу появился полный квадрат:</p>
+  <p class="eq"><span class="frac"><span>1</span><span>√2</span></span> = <span class="frac"><span>√2</span><span>√2·√2</span></span> = <span class="frac"><span>√2</span><span>2</span></span>, &nbsp;&nbsp;&nbsp; <span class="frac"><span>3</span><span>√5 − √2</span></span> = <span class="frac"><span>3(√5 + √2)</span><span>5 − 2</span></span> = √5 + √2</p>
+  <p>Во втором случае сработала формула разности квадратов: <span class="m">(<var>a</var> − <var>b</var>)(<var>a</var> + <var>b</var>) = <var>a</var><sup>2</sup> − <var>b</var><sup>2</sup></span>, и корни в знаменателе исчезли.</p>
+</section>
+
+<!-- ============ 12. ЛОВУШКИ КОРНЕЙ ============ -->
+<section id="root-traps">
+  <h2><span class="n">12</span> Четыре ловушки корней</h2>
+
+  <div class="grid g2">
+    <div class="box trap" style="margin:0">
+      <span class="tag">1 · Сложение под корнем</span>
+      <p style="margin:0 0 6px"><span class="m">√(<var>a</var> + <var>b</var>) = √<var>a</var> + √<var>b</var></span> — <span class="r">неверно</span></p>
+      <p style="margin:0">Контрпример: <span class="m">√(9 + 16) = 5</span>, а <span class="m">√9 + √16 = 7</span>. Корень «раздаётся» только в произведение и в деление.</p>
+    </div>
+    <div class="box trap" style="margin:0">
+      <span class="tag">2 · Квадрат под корнем</span>
+      <p style="margin:0 0 6px"><span class="m">√(<var>a</var><sup>2</sup>) = <var>a</var></span> — <span class="r">неверно</span> при <span class="m"><var>a</var> &lt; 0</span></p>
+      <p style="margin:0">Правильно <span class="m">√(<var>a</var><sup>2</sup>) = |<var>a</var>|</span>: <span class="m">√((−5)<sup>2</sup>) = √25 = 5 = |−5|</span>. Корень не бывает отрицательным.</p>
+    </div>
+    <div class="box trap" style="margin:0">
+      <span class="tag">3 · Разрезание произведения</span>
+      <p style="margin:0 0 6px"><span class="m">√(<var>a</var>·<var>b</var>) = √<var>a</var>·√<var>b</var></span> — <span class="r">не всегда</span></p>
+      <p style="margin:0">Только при <span class="m"><var>a</var>, <var>b</var> ≥ 0</span>. Иначе: <span class="m">√((−4)(−9)) = √36 = 6</span>, но <span class="m">√(−4)·√(−9)</span> не существует. Слева выражение есть, справа — нет.</p>
+    </div>
+    <div class="box trap" style="margin:0">
+      <span class="tag">4 · Два похожих выражения</span>
+      <p style="margin:0 0 6px"><span class="m">(√<var>a</var>)<sup>2</sup></span> и <span class="m">√(<var>a</var><sup>2</sup>)</span> — <span class="r">не одно и то же</span></p>
+      <p style="margin:0"><span class="m">(√<var>a</var>)<sup>2</sup> = <var>a</var></span> при <span class="m"><var>a</var> ≥ 0</span>. А <span class="m">√(<var>a</var><sup>2</sup>) = |<var>a</var>|</span> при любом <span class="m"><var>a</var></span>. Порядок действий меняет ответ.</p>
+    </div>
+  </div>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0">Ловушка 3 — самая недооценённая. Её видно только на отрицательных числах, поэтому в школе проскакивает незамеченной, а на ЕГЭ в заданиях с параметром всплывает. Дайте ученику посчитать <span class="m">√(−4)·√(−9)</span> на калькуляторе: тот честно скажет «ошибка».</p>
+  </div>
+</section>
+
+<!-- ============ 13. ПРИМЕРЫ ============ -->
+<section id="examples">
+  <h2><span class="n">13</span> Шесть разобранных примеров</h2>
+  <p>Каждый — с полным ходом решения. Сначала пробуем сами, потом открываем.</p>
+
+  <details>
+    <summary><span>1. Упростить <span class="m"><span class="frac"><span>(<var>a</var><sup>4</sup><var>b</var><sup>2</sup>)<sup>3</sup></span><span>(<var>a</var><sup>5</sup><var>b</var>)<sup>2</sup></span></span></span></span>
+      <span class="answer" style="font-size:13px">a²b⁴</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Числитель: <span class="m">(<var>a</var><sup>4</sup><var>b</var><sup>2</sup>)<sup>3</sup> = <var>a</var><sup>12</sup><var>b</var><sup>6</sup></span> — степень раздаётся каждому множителю.</li>
+        <li>Знаменатель: <span class="m">(<var>a</var><sup>5</sup><var>b</var>)<sup>2</sup> = <var>a</var><sup>10</sup><var>b</var><sup>2</sup></span>.</li>
+        <li>Делим: <span class="m"><var>a</var><sup>12−10</sup>·<var>b</var><sup>6−2</sup> = <var>a</var><sup>2</sup><var>b</var><sup>4</sup></span>.</li>
+        <li>Проверка на числах: <span class="m"><var>a</var>=2, <var>b</var>=1</span> даёт <span class="m">4</span> — сходится с <span class="m">2<sup>2</sup>·1<sup>4</sup></span>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>2. Вычислить <span class="m">16<sup>3/4</sup> + 27<sup>−1/3</sup></span></span>
+      <span class="answer" style="font-size:13px">8⅓</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li><span class="m">16<sup>3/4</sup> = (<span class="rt"><span class="ix">4</span>√<span class="rd">16</span></span>)<sup>3</sup> = 2<sup>3</sup> = 8</span> — сначала корень, потом степень.</li>
+        <li><span class="m">27<sup>−1/3</sup> = <span class="frac"><span>1</span><span>27<sup>1/3</sup></span></span> = <span class="frac"><span>1</span><span>3</span></span></span> — минус переворачивает.</li>
+        <li>Складываем: <span class="m">8 + 1/3 = 8⅓</span>.</li>
+      </ol>
+      <p style="margin:8px 0 0"><small>Частая ошибка — считать <span class="m">16<sup>3/4</sup></span> как <span class="m">16<sup>3</sup> : 4</span>. Показатель — не множитель и не делитель, а «корень + степень».</small></p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>3. Упростить <span class="m"><span class="rt"><span class="ix">4</span>√<span class="rd">(16<var>x</var><sup>8</sup><var>y</var><sup>12</sup>)</span></span></span> при <span class="m"><var>x</var>, <var>y</var> &gt; 0</span></span>
+      <span class="answer" style="font-size:13px">2x²y³</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Раскладываем на множители: <span class="m">16 = 2<sup>4</sup></span>, <span class="m"><var>x</var><sup>8</sup> = (<var>x</var><sup>2</sup>)<sup>4</sup></span>, <span class="m"><var>y</var><sup>12</sup> = (<var>y</var><sup>3</sup>)<sup>4</sup></span>.</li>
+        <li>Корень четвёртой степени «снимает» четвёртые степени: <span class="m">2 · <var>x</var><sup>2</sup> · <var>y</var><sup>3</sup></span>.</li>
+        <li>Условие <span class="m"><var>x</var>, <var>y</var> &gt; 0</span> нужно, чтобы не писать модули. Без него ответ был бы <span class="m">2<var>x</var><sup>2</sup>|<var>y</var><sup>3</sup>|</span>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>4. Вычислить <span class="m">√50 − √18 + √8</span></span>
+      <span class="answer" style="font-size:13px">4√2</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Выносим полные квадраты: <span class="m">√50 = 5√2</span>, <span class="m">√18 = 3√2</span>, <span class="m">√8 = 2√2</span>.</li>
+        <li>Теперь это одинаковые «корни-близнецы»: <span class="m">5√2 − 3√2 + 2√2 = 4√2</span>.</li>
+        <li>Складывать можно только одинаковые корни — как <span class="m">5<var>t</var> − 3<var>t</var> + 2<var>t</var></span> с <span class="m"><var>t</var> = √2</span>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>5. Вычислить <span class="m">(√3 − √2)(√3 + √2) + <span class="frac"><span>1</span><span>√3 − √2</span></span></span></span>
+      <span class="answer" style="font-size:13px">1 + √3 + √2</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Первая скобка — разность квадратов: <span class="m">(√3)<sup>2</sup> − (√2)<sup>2</sup> = 3 − 2 = 1</span>.</li>
+        <li>Второе слагаемое: домножаем на сопряжённое <span class="m">√3 + √2</span>: <span class="m"><span class="frac"><span>√3 + √2</span><span>3 − 2</span></span> = √3 + √2</span>.</li>
+        <li>Итого: <span class="m">1 + √3 + √2</span>.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>6. Упростить <span class="m">(<var>a</var><sup>1/2</sup> + <var>a</var><sup>−1/2</sup>)<sup>2</sup></span> при <span class="m"><var>a</var> &gt; 0</span></span>
+      <span class="answer" style="font-size:13px">a + 2 + 1/a</span></summary>
+    <div class="body">
+      <ol class="steps">
+        <li>Квадрат суммы: <span class="m"><var>a</var><sup>1</sup> + 2·<var>a</var><sup>1/2</sup>·<var>a</var><sup>−1/2</sup> + <var>a</var><sup>−1</sup></span>.</li>
+        <li>Среднее слагаемое: <span class="m"><var>a</var><sup>1/2 − 1/2</sup> = <var>a</var><sup>0</sup> = 1</span>, значит <span class="m">2·1 = 2</span>.</li>
+        <li>Ответ: <span class="m"><var>a</var> + 2 + <span class="frac"><span>1</span><span><var>a</var></span></span></span>.</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<!-- ============ 14. ТРЕНАЖЁР ============ -->
+<section id="trainer">
+  <h2><span class="n">14</span> Тренажёр: шесть вопросов с проверкой</h2>
+  <p>Выберите ответ — страница сразу скажет, верно ли, и объяснит почему. Кнопка «Сбросить» возвращает всё в начало.</p>
+
+  <div class="quiz card">
+    <div class="q" data-answer="1" data-explain="Показатели складываются: 5 + 7 = 12.">
+      <p class="qt">1. <span class="m"><var>x</var><sup>5</sup> · <var>x</var><sup>7</sup> = ?</span></p>
+      <div class="opts">
+        <button type="button"><span class="m"><var>x</var><sup>35</sup></span></button>
+        <button type="button"><span class="m"><var>x</var><sup>12</sup></span></button>
+        <button type="button"><span class="m"><var>x</var><sup>2</sup></span></button>
+        <button type="button"><span class="m">12<var>x</var></span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-answer="2" data-explain="Степень в степени — показатели перемножаются: 5 · 7 = 35.">
+      <p class="qt">2. <span class="m">(<var>x</var><sup>5</sup>)<sup>7</sup> = ?</span></p>
+      <div class="opts">
+        <button type="button"><span class="m"><var>x</var><sup>12</sup></span></button>
+        <button type="button"><span class="m"><var>x</var><sup>75</sup></span></button>
+        <button type="button"><span class="m"><var>x</var><sup>35</sup></span></button>
+        <button type="button"><span class="m">5<var>x</var><sup>7</sup></span></button>
+      </div>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-answer="0" data-explain="√25 = 5. Корень не раздаётся на сумму: √16 + √9 = 7 — это другая величина.">
+      <p class="qt">3. <span class="m">√(16 + 9) = ?</span></p>
+      <div class="opts">
+        <button type="button">5</button>
+        <button type="button">7</button>
+        <button type="button">25</button>
+        <button type="button">4</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-answer="2" data-explain="Корень неотрицателен: √((−7)²) = √49 = 7 = |−7|.">
+      <p class="qt">4. <span class="m">√((−7)<sup>2</sup>) = ?</span></p>
+      <div class="opts">
+        <button type="button">−7</button>
+        <button type="button">49</button>
+        <button type="button">7</button>
+        <button type="button">не существует</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-answer="2" data-explain="Показатели складываются: 1/3 + 2/3 = 1, значит 8¹ = 8.">
+      <p class="qt">5. <span class="m">8<sup>1/3</sup> · 8<sup>2/3</sup> = ?</span></p>
+      <div class="opts">
+        <button type="button">64</button>
+        <button type="button">16</button>
+        <button type="button">8</button>
+        <button type="button">2</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+
+    <div class="q" data-answer="3" data-explain="Сначала верхний этаж: 3² = 9, затем 2⁹ = 512. А (2³)² дало бы 64.">
+      <p class="qt">6. <span class="m">2<sup>(3<sup>2</sup>)</sup> = ?</span></p>
+      <div class="opts">
+        <button type="button">64</button>
+        <button type="button">128</button>
+        <button type="button">9</button>
+        <button type="button">512</button>
+      </div>
+      <p class="fb"></p>
+    </div>
+
+    <div class="score" id="score">Отвечено верно: 0 из 6</div>
+    <div style="margin-top:10px"><button type="button" id="quiz-reset" style="font:500 13px/1 var(--body);padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer">Сбросить</button></div>
+  </div>
+</section>
+
+<!-- ============ 15. ПРАКТИКА ============ -->
+<section id="practice">
+  <h2><span class="n">15</span> Практика: 16 задач</h2>
+  <p>Три уровня. Ответы спрятаны под задачами — открывайте после того, как решение записано в тетради.</p>
+
+  <h3>Уровень A. Разминка</h3>
+  <ol class="tasklist">
+    <li><span class="m">3<sup>4</sup> · 3<sup>−2</sup></span></li>
+    <li><span class="m"><span class="frac"><span>(5<sup>2</sup>)<sup>3</sup></span><span>5<sup>5</sup></span></span></span></li>
+    <li><span class="m">2<sup>−3</sup></span></li>
+    <li><span class="m">49<sup>1/2</sup></span></li>
+    <li><span class="m">8<sup>2/3</sup></span></li>
+    <li><span class="m">81<sup>−1/4</sup></span></li>
+  </ol>
+  <details>
+    <summary>Показать ответы уровня A</summary>
+    <div class="body">
+      <ol class="tasklist" style="margin-top:0">
+        <li><span class="answer">9</span> — <span class="m">3<sup>2</sup></span></li>
+        <li><span class="answer">5</span> — <span class="m">5<sup>6</sup> : 5<sup>5</sup></span></li>
+        <li><span class="answer">1/8</span></li>
+        <li><span class="answer">7</span></li>
+        <li><span class="answer">4</span> — <span class="m">(∛8)<sup>2</sup> = 2<sup>2</sup></span></li>
+        <li><span class="answer">1/3</span> — <span class="m">1 : <span class="rt"><span class="ix">4</span>√<span class="rd">81</span></span></span></li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Уровень B. Основной</h3>
+  <ol class="tasklist" style="counter-reset:t 6">
+    <li><span class="m"><var>x</var><sup>7</sup> · <var>x</var><sup>−3</sup> · <var>x</var><sup>−2</sup></span></li>
+    <li><span class="m"><span class="frac"><span>(<var>a</var><sup>3</sup><var>b</var><sup>2</sup>)<sup>4</sup></span><span>(<var>a</var><sup>2</sup><var>b</var>)<sup>3</sup></span></span></span></li>
+    <li><span class="m">√75</span></li>
+    <li><span class="m">√12 · √27</span></li>
+    <li><span class="m"><span class="frac"><span>∛16</span><span>∛2</span></span></span></li>
+    <li><span class="m">√(<var>x</var><sup>2</sup>)</span> при <span class="m"><var>x</var> &lt; 0</span></li>
+  </ol>
+  <details>
+    <summary>Показать ответы уровня B</summary>
+    <div class="body">
+      <ol class="tasklist" style="margin-top:0;counter-reset:t 6">
+        <li><span class="answer">x²</span> — <span class="m">7 − 3 − 2 = 2</span></li>
+        <li><span class="answer">a⁶b⁵</span> — <span class="m"><var>a</var><sup>12−6</sup><var>b</var><sup>8−3</sup></span></li>
+        <li><span class="answer">5√3</span> — <span class="m">√25·√3</span></li>
+        <li><span class="answer">18</span> — <span class="m">√(12·27) = √324</span></li>
+        <li><span class="answer">2</span> — <span class="m">∛(16/2) = ∛8</span></li>
+        <li><span class="answer">−x</span> — модуль раскрывается с минусом</li>
+      </ol>
+    </div>
+  </details>
+
+  <h3>Уровень C. Со звёздочкой</h3>
+  <ol class="tasklist" style="counter-reset:t 12">
+    <li><span class="m">8<sup>1/3</sup> · √2 · 2<sup>−1/6</sup></span></li>
+    <li><span class="m">(√5 + √2)<sup>2</sup> − 7</span></li>
+    <li><span class="m">√(<var>a</var><sup>2</sup> + 2<var>a</var> + 1)</span></li>
+    <li>Доказать тождество <span class="m">(<var>x</var><sup>1/2</sup> − <var>x</var><sup>−1/2</sup>)<sup>2</sup> + 4 = (<var>x</var><sup>1/2</sup> + <var>x</var><sup>−1/2</sup>)<sup>2</sup></span> при <span class="m"><var>x</var> &gt; 0</span></li>
+  </ol>
+  <details>
+    <summary>Показать ответы уровня C</summary>
+    <div class="body">
+      <ol class="tasklist" style="margin-top:0;counter-reset:t 12">
+        <li><span class="answer">2∛2</span> (<span class="m">= 2<sup>4/3</sup></span>) — все множители приводим к основанию 2: <span class="m">1 + 1/2 − 1/6 = 4/3</span></li>
+        <li><span class="answer">2√10</span> — квадрат суммы даёт <span class="m">7 + 2√10</span></li>
+        <li><span class="answer">|a + 1|</span> — под корнем полный квадрат <span class="m">(<var>a</var> + 1)<sup>2</sup></span></li>
+        <li>Слева: <span class="m"><var>x</var> − 2 + <var>x</var><sup>−1</sup> + 4 = <var>x</var> + 2 + <var>x</var><sup>−1</sup></span>; справа то же самое. Тождество доказано.</li>
+      </ol>
+    </div>
+  </details>
+
+  <div class="teacher">
+    <span class="tag">Репетитору</span>
+    <p style="margin:0">Задачи 5 и 13 — индикатор настоящего понимания: в них нужно <em>выбрать</em>, что делать с показателями, а не применить единственную формулу. Если ученик щёлкает уровень A, но вязнет в C — это нормально, не возвращайтесь к теории, разбирайте именно выбор стратегии.</p>
+  </div>
+</section>
+
+<!-- ============ 16. ДОМАШНЕЕ ЗАДАНИЕ ============ -->
+<section id="homework">
+  <h2><span class="n">16</span> Домашнее задание</h2>
+  <ol class="tasklist">
+    <li><span class="m">5<sup>6</sup> · 5<sup>−4</sup></span></li>
+    <li><span class="m"><span class="frac"><span>(2<sup>3</sup>)<sup>5</sup></span><span>2<sup>12</sup></span></span></span></li>
+    <li><span class="m">100<sup>1/2</sup> · 100<sup>−1/2</sup></span></li>
+    <li><span class="m">64<sup>2/3</sup></span></li>
+    <li><span class="m">125<sup>−1/3</sup></span></li>
+    <li>Упростить <span class="m">(<var>x</var><sup>4</sup>)<sup>1/2</sup></span> при <span class="m"><var>x</var> &gt; 0</span></li>
+    <li>Упростить <span class="m">√98</span></li>
+    <li>Упростить <span class="m">√(<var>a</var><sup>2</sup> − 6<var>a</var> + 9)</span></li>
+  </ol>
+  <details>
+    <summary>Ответы</summary>
+    <div class="body">
+      <p style="margin:0"><span class="answer">1.</span> 25 &nbsp;·&nbsp; <span class="answer">2.</span> 8 &nbsp;·&nbsp; <span class="answer">3.</span> 1 &nbsp;·&nbsp; <span class="answer">4.</span> 16 &nbsp;·&nbsp; <span class="answer">5.</span> 1/5 &nbsp;·&nbsp; <span class="answer">6.</span> x² &nbsp;·&nbsp; <span class="answer">7.</span> 7√2 &nbsp;·&nbsp; <span class="answer">8.</span> |a − 3|</p>
+    </div>
+  </details>
+
+  <h3>Три задания «на подумать» (без ответа в конце учебника)</h3>
+  <ol class="tasklist" style="counter-reset:t 8">
+    <li>Объясни младшему брату, почему <span class="m"><var>a</var><sup>0</sup> = 1</span>. Убедись, что он понял, — попроси его пересказать.</li>
+    <li>При каких <span class="m"><var>n</var></span> верно равенство <span class="m">(<var>x</var><sup><var>n</var></sup>)<sup><var>n</var></sup> = <var>x</var><sup>2<var>n</var></sup></span>? <small>(Подсказка: приравняйте показатели.)</small></li>
+    <li>Придумай свою ловушку на эту тему и контрпример к ней. Принеси на следующий урок — проверим друг друга.</li>
+  </ol>
+</section>
+
+<!-- ============ 17. ШПАРГАЛКА ============ -->
+<section id="cheatsheet">
+  <h2><span class="n">17</span> Шпаргалка на один экран</h2>
+  <p>Всё, что нужно помнить, — и условия, без которых формулы врут.</p>
+
+  <div class="shapka">
+    <div class="item"><div class="f"><var>a</var><sup><var>m</var></sup> · <var>a</var><sup><var>n</var></sup> = <var>a</var><sup><var>m</var>+<var>n</var></sup></div><span class="cond">умножение → сложение показателей</span></div>
+    <div class="item"><div class="f"><span class="frac"><span><var>a</var><sup><var>m</var></sup></span><span><var>a</var><sup><var>n</var></sup></span></span> = <var>a</var><sup><var>m</var>−<var>n</var></sup></div><span class="cond"><span class="m"><var>a</var> ≠ 0</span></span></div>
+    <div class="item"><div class="f">(<var>a</var><sup><var>m</var></sup>)<sup><var>n</var></sup> = <var>a</var><sup><var>m</var><var>n</var></sup></div><span class="cond">степень в степени → умножение</span></div>
+    <div class="item"><div class="f">(<var>ab</var>)<sup><var>n</var></sup> = <var>a</var><sup><var>n</var></sup><var>b</var><sup><var>n</var></sup></div><span class="cond">степень раздаётся множителям</span></div>
+    <div class="item"><div class="f"><var>a</var><sup>0</sup> = 1</div><span class="cond"><span class="m"><var>a</var> ≠ 0</span></span></div>
+    <div class="item"><div class="f"><var>a</var><sup>−<var>n</var></sup> = <span class="frac"><span>1</span><span><var>a</var><sup><var>n</var></sup></span></span></div><span class="cond"><span class="m"><var>a</var> ≠ 0</span></span></div>
+    <div class="item"><div class="f"><var>a</var><sup><var>m</var>/<var>n</var></sup> = <span class="rt"><span class="ix">n</span>√<span class="rd">(<var>a</var><sup><var>m</var></sup>)</span></span></div><span class="cond"><span class="m"><var>a</var> &gt; 0</span>; знаменатель — степень корня</span></div>
+    <div class="item"><div class="f"><span class="rt"><span class="ix">n</span>√<span class="rd"><var>ab</var></span></span> = <span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span> · <span class="rt"><span class="ix">n</span>√<span class="rd"><var>b</var></span></span></div><span class="cond"><span class="m"><var>a</var>, <var>b</var> ≥ 0</span></span></div>
+    <div class="item"><div class="f"><span class="rt"><span class="ix">m</span>√<span class="rd"><span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span></span></span> = <span class="rt"><span class="ix">mn</span>√<span class="rd"><var>a</var></span></span></div><span class="cond"><span class="m"><var>a</var> ≥ 0</span>, степени перемножаются</span></div>
+    <div class="item"><div class="f">√(<var>a</var><sup>2</sup>) = |<var>a</var>|</div><span class="cond">корень не бывает отрицательным</span></div>
+    <div class="item"><div class="f">(<span class="rt"><span class="ix">n</span>√<span class="rd"><var>a</var></span></span>)<sup><var>n</var></sup> = <var>a</var></div><span class="cond"><span class="m"><var>a</var> ≥ 0</span></span></div>
+    <div class="item"><div class="f">√50 = 5√2</div><span class="cond">вынесение полного квадрата</span></div>
+  </div>
+
+  <div class="box note" style="margin-top:16px">
+    <span class="tag">Одна фраза на память</span>
+    <p style="margin:0">«Степени складываются, когда мы <b>умножаем</b>; перемножаются, когда <b>возводим в степень</b>; делятся, когда <b>извлекаем корень</b>».</p>
+  </div>
+</section>
+
+<!-- ============ 18. МЕТОДИКА ============ -->
+<section id="method">
+  <h2><span class="n">18</span> Методика: как объяснять, а не диктовать</h2>
+
+  <h3>Три приёма, которые делают тему понятной</h3>
+  <div class="grid g3">
+    <div class="card">
+      <h4 style="margin-top:0">1. От действия к формуле</h4>
+      <p style="margin:0">Сначала считаем руками <span class="m"><var>x</var><sup>2</sup>·<var>x</var><sup>3</sup></span>, потом записываем вывод. Формула, которую ученик вывел сам, не забывается.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">2. Одна идея — много следствий</h4>
+      <p style="margin:0">Не «выучите девять формул», а «есть одно правило про множители, остальное из него получается». Меньше груза — больше места для понимания.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">3. Проверка на числах</h4>
+      <p style="margin:0">Любую формулу проверяем на <span class="m">2</span> и <span class="m">3</span>. Не сходится — формула неверна, а не «числа плохие».</p>
+    </div>
+  </div>
+
+  <h3>Три диалога, которые стоит отрепетировать</h3>
+
+  <details>
+    <summary>«Почему <span class="m">2<sup>0</sup> = 1</span>? Это же просто приняли»</summary>
+    <div class="body">
+      <p><b>Учитель:</b> Посчитай <span class="m">2<sup>4</sup>, 2<sup>3</sup>, 2<sup>2</sup>, 2<sup>1</sup></span>.</p>
+      <p><b>Ученик:</b> 16, 8, 4, 2.</p>
+      <p><b>Учитель:</b> Как из 16 получить 8? А из 8 — 4?</p>
+      <p><b>Ученик:</b> Делим на 2.</p>
+      <p><b>Учитель:</b> Продолжай лесенку вниз. Что будет после 2?</p>
+      <p><b>Ученик:</b> 1. Потому что 2 : 2 = 1.</p>
+      <p style="margin:0"><b>Учитель:</b> Вот и всё. <span class="m">2<sup>0</sup> = 1</span> — не договорённость, а продолжение той же закономерности. Если бы мы поставили там 0, лесенка сломалась бы.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>«Почему <span class="m">√(<var>a</var><sup>2</sup>) = |<var>a</var>|</span>, если квадрат и корень — обратные операции?»</summary>
+    <div class="body">
+      <p><b>Учитель:</b> Чему равно <span class="m">√25</span>?</p>
+      <p><b>Ученик:</b> 5.</p>
+      <p><b>Учитель:</b> А может ли корень быть равен −5?</p>
+      <p><b>Ученик:</b> Нет, корень неотрицателен.</p>
+      <p><b>Учитель:</b> Теперь подставь <span class="m"><var>a</var> = −5</span>. Получается <span class="m">√25 = 5</span>, а не <span class="m">−5</span>. Значит, «<span class="m"><var>a</var></span>» и «<span class="m">√(<var>a</var><sup>2</sup>)</span>» — не одно и то же. Что нужно дописать, чтобы минус сохранился по модулю?</p>
+      <p style="margin:0"><b>Ученик:</b> Модуль: <span class="m">|<var>a</var>|</span>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>«Почему нельзя <span class="m">√(<var>a</var> + <var>b</var>) = √<var>a</var> + √<var>b</var></span>?»</summary>
+    <div class="body">
+      <p><b>Учитель:</b> Возьми <span class="m"><var>a</var> = 9</span>, <span class="m"><var>b</var> = 16</span>. Слева?</p>
+      <p><b>Ученик:</b> <span class="m">√25 = 5</span>.</p>
+      <p><b>Учитель:</b> Справа?</p>
+      <p><b>Ученик:</b> <span class="m">3 + 4 = 7</span>.</p>
+      <p style="margin:0"><b>Учитель:</b> Одно и то же? Нет. А теперь объясни, почему для произведения правило работает: <span class="m">√36 = √9·√4</span>.</p>
+      <p style="margin:8px 0 0"><b>Ученик:</b> Потому что <span class="m">36 = 9·4</span>, и корень из произведения раскладывается на множители, а сумма на множители не раскладывается.</p>
+    </div>
+  </details>
+
+  <h3>Ошибка → причина → лечение</h3>
+  <div class="tw">
+    <table class="spec">
+      <thead><tr><th style="width:30%">Что пишет ученик</th><th style="width:34%">Что за этим стоит</th><th>Как лечить</th></tr></thead>
+      <tbody>
+        <tr><td class="m"><var>x</var><sup>2</sup>·<var>x</var><sup>3</sup> = <var>x</var><sup>6</sup></td><td>не различает умножение и степень в степени</td><td>раскрыть в произведение и пересчитать иксы вслух</td></tr>
+        <tr><td class="m">(2<var>x</var>)<sup>3</sup> = 2<var>x</var><sup>3</sup></td><td>забывает про коэффициент</td><td>подставить <span class="m"><var>x</var> = 1</span>: <span class="m">8</span> или <span class="m">2</span>?</td></tr>
+        <tr><td class="m">√(<var>a</var> + <var>b</var>) = √<var>a</var> + √<var>b</var></td><td>переносит свойство произведения на сумму</td><td>контрпример <span class="m">9</span> и <span class="m">16</span></td></tr>
+        <tr><td class="m">√(<var>a</var><sup>2</sup>) = <var>a</var></td><td>забывает про модуль</td><td>подставить <span class="m"><var>a</var> = −5</span> и спросить про знак корня</td></tr>
+        <tr><td class="m">2<sup>3<sup>2</sup></sup> = 64</td><td>считает снизу вверх</td><td>расставить скобки и посчитать оба варианта</td></tr>
+        <tr><td class="m">(−8)<sup>1/2</sup> = −4</td><td>не связывает чётность корня с ОДЗ</td><td>вернуться к определению: <span class="m"><var>b</var> ≥ 0</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Критерии: урок достиг цели, если ученик…</h3>
+  <ul class="checklist">
+    <li>объясняет <span class="m"><var>a</var><sup>0</sup> = 1</span> через деление, а не через «так принято»;</li>
+    <li>выводит <span class="m"><var>a</var><sup><var>m</var></sup>·<var>a</var><sup><var>n</var></sup></span>, раскрывая произведение;</li>
+    <li>различает три записи из блока 08 и приводит числовой контрпример;</li>
+    <li>считает <span class="m">8<sup>2/3</sup></span> и <span class="m">27<sup>−1/3</sup></span> без калькулятора;</li>
+    <li>называет условие для <span class="m">√(<var>ab</var>) = √<var>a</var>·√<var>b</var></span> и приводит пример, где оно нарушается.</li>
+  </ul>
+
+  <h3>Если ученик не понял</h3>
+  <div class="grid g3">
+    <div class="card">
+      <h4 style="margin-top:0">Путает показатели</h4>
+      <p style="margin:0">Вернитесь к коробкам: рисуйте иксы квадратиками и пересчитывайте руками, пока счёт не станет автоматическим.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Боится дробей</h4>
+      <p style="margin:0">Отработайте <span class="m">8<sup>1/3</sup></span>, <span class="m">16<sup>1/2</sup></span>, <span class="m">27<sup>1/3</sup></span> — только «корень», без степеней. Дроби добавим завтра.</p>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">Всё решает, но не объясняет</h4>
+      <p style="margin:0">Дайте роль учителя: пусть продиктует вам решение и найдёт ошибку в вашем нарочно неверном примере.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>«Математика руками» · урок-конструктор по степеням и корням</span>
+  <span><a href="../../">← Все примеры</a></span>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var quiz = document.querySelector('.quiz');
+  if (!quiz) return;
+  var questions = Array.prototype.slice.call(quiz.querySelectorAll('.q'));
+  var scoreEl = document.getElementById('score');
+  var state = questions.map(function () { return { done: false, ok: false }; });
+
+  function renderScore() {
+    var answered = state.filter(function (s) { return s.done; }).length;
+    var correct = state.filter(function (s) { return s.ok; }).length;
+    scoreEl.textContent = 'Отвечено верно: ' + correct + ' из ' + questions.length +
+      (answered ? ' · проверено ' + answered : '');
+  }
+
+  questions.forEach(function (q, qi) {
+    var buttons = Array.prototype.slice.call(q.querySelectorAll('.opts button'));
+    var fb = q.querySelector('.fb');
+    var correctIndex = parseInt(q.dataset.answer, 10);
+    var explain = q.dataset.explain || '';
+
+    buttons.forEach(function (btn, bi) {
+      btn.addEventListener('click', function () {
+        if (state[qi].done) return;
+        state[qi].done = true;
+        state[qi].ok = bi === correctIndex;
+        buttons.forEach(function (b, j) {
+          b.disabled = true;
+          if (j === correctIndex) b.classList.add('ok');
+        });
+        if (bi !== correctIndex) btn.classList.add('no');
+        fb.textContent = (bi === correctIndex ? 'Верно. ' : 'Не совсем. ') + explain;
+        renderScore();
+      });
+    });
+  });
+
+  var reset = document.getElementById('quiz-reset');
+  if (reset) {
+    reset.addEventListener('click', function () {
+      state = questions.map(function () { return { done: false, ok: false }; });
+      questions.forEach(function (q) {
+        Array.prototype.slice.call(q.querySelectorAll('.opts button')).forEach(function (b) {
+          b.disabled = false;
+          b.classList.remove('ok', 'no');
+        });
+        q.querySelector('.fb').textContent = '';
+      });
+      renderScore();
+    });
+  }
+
+  renderScore();
+})();
+</script>
+</body>
+</html>
