@@ -46,12 +46,82 @@
 
   const fmt = (x, d = 3) => Number(x.toFixed(d)).toLocaleString("ru-RU", { maximumFractionDigits: d });
 
+  // Число без хвостов плавающей точки и лишних нулей: 0.30000000000000004 → 0.3.
+  const plain = v => String(Number(v.toPrecision(12)));
+
+  // Понимает и «0,35», и «0.35», и пробелы-разделители тысяч, и типографский минус.
+  function parseNumber(text) {
+    const t = String(text).trim().replace(/[\s\u00a0]/g, "").replace(/[−–—]/g, "-").replace(",", ".");
+    return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(t) ? Number(t) : NaN;
+  }
+
+  // Слайдер и (необязательное) поле ввода правят одно и то же число.
+  // Разметка: <input type="range" id="x">, <input class="num" id="xNum">, <output id="xOut">.
+  // Слайдер удобен для «на глаз», поле — для точного значения; хватает и одного из них.
+  // Возвращает { el, num, out, set, sync, value }: set() меняет значение и зовёт onInput,
+  // sync() только обновляет элементы управления (когда число изменили откуда-то ещё).
   function bindSlider(id, onInput, format = v => v) {
-    const el = document.getElementById(id), out = document.getElementById(id + "Out");
-    const upd = () => { if (out) out.textContent = format(+el.value); onInput(+el.value); };
-    el.addEventListener("input", upd);
-    if (out) out.textContent = format(+el.value);
-    return el;
+    const el = document.getElementById(id);
+    const num = document.getElementById(id + "Num");
+    const out = document.getElementById(id + "Out");
+    const min = el.min === "" ? -Infinity : Number(el.min);
+    const max = el.max === "" ? Infinity : Number(el.max);
+    const step = Number(el.step) || 1;
+    const integer = Number.isInteger(step);   // счётчики (итерации, вершины) — только целые
+    const clamp = v => Math.min(max, Math.max(min, integer ? Math.round(v) : v));
+    let value = clamp(Number(el.value));
+    let typing = 0;   // > 0, пока значение пришло из поля ввода: тогда поле не переписываем
+
+    function show(v, force) {
+      if (out) out.textContent = format(v);
+      if (num && (force || document.activeElement !== num)) {
+        const t = plain(v);
+        if (num.value !== t) num.value = t;
+      }
+    }
+    // source: "range" | "num" | "set". Поле не перезаписываем, пока в нём набирают текст.
+    function apply(v, source) {
+      value = clamp(v);
+      if (Number(el.value) !== value) el.value = value;   // слайдер встаёт на ближайшее деление
+      show(value, source !== "num");
+      if (source === "num") typing++;
+      try { onInput(value); } finally { if (source === "num") typing--; }
+    }
+    function commit() {
+      const v = parseNumber(num.value);
+      if (Number.isFinite(v)) apply(v, "commit"); else show(value, true);
+    }
+
+    el.addEventListener("input", () => apply(Number(el.value), "range"));
+    if (num) {
+      num.value = plain(value);
+      num.addEventListener("input", () => {
+        const v = parseNumber(num.value);
+        if (Number.isFinite(v)) apply(v, "num");
+      });
+      num.addEventListener("change", commit);
+      num.addEventListener("blur", commit);
+      num.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); commit(); num.select(); return; }
+        if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+        e.preventDefault();
+        const d = step * (e.shiftKey ? 10 : 1);
+        apply(value + (e.key === "ArrowUp" ? d : -d), "step");
+        show(value, true);
+      });
+    }
+    show(value, true);
+
+    return {
+      el, num, out,
+      value: () => value,
+      set(v) { apply(v, "set"); },
+      sync(v) {
+        value = clamp(v);
+        if (Number(el.value) !== value) el.value = value;
+        show(value, !typing);
+      },
+    };
   }
 
   window.Fractal = { PAGES, renderNav, fitCanvas, PALETTES, fmt, bindSlider };
