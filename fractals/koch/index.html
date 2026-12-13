@@ -36,8 +36,8 @@
       </div>
       <div class="group">
         <div class="slider"><div class="slider-row"><label for="ang">Угол зубца θ</label><output id="angOut"></output></div>
-          <input type="range" id="ang" min="0" max="80" step="1" value="60"></div>
-        <p class="hint">Классическая снежинка — θ = 60°: зубец равносторонний. При других углах получается кривая Чезаро.</p>
+          <input type="range" id="ang" min="0" max="180" step="1" value="60"></div>
+        <p class="hint">Классическая снежинка — θ = 60°: зубец равносторонний. При других углах получается кривая Чезаро: при 0° и 180° зубец складывается, а при 90° его высота резко растёт.</p>
         <div class="toggles"><label><input type="checkbox" id="fill" checked> Заливка</label><label><input type="checkbox" id="prev"> Предыдущий шаг</label></div>
       </div>
       <div class="stats" id="stats"></div>
@@ -92,11 +92,16 @@
     return { pts: [[0, 0], [0.5, h], [1, 0]], closed: true };
   }
   function step(pts, closed, ang, grow, sign) {
-    const out = [], tan = Math.tan(ang * Math.PI / 180), m = closed ? pts.length : pts.length - 1;
+    const out = [], m = closed ? pts.length : pts.length - 1;
+    const rad = ang * Math.PI / 180;
+    // При θ = 90° cos θ = 0, и формула высоты уходит в бесконечность.
+    // Ограничиваем знаменатель, чтобы страница оставалась рисуемой.
+    const c = Math.cos(rad);
+    const safeC = Math.abs(c) < 1e-3 ? (c < 0 ? -1e-3 : 1e-3) : c;
+    const hgt = Math.sin(rad) / (6 * safeC) * grow * sign;   // высота зубца в долях длины отрезка
     for (let i = 0; i < m; i++) {
       const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
       const dx = x1 - x0, dy = y1 - y0;
-      const hgt = tan / 6 * grow * sign;                  // высота зубца в долях длины отрезка
       out.push([x0, y0], [x0 + dx / 3, y0 + dy / 3],
                [x0 + dx / 2 - dy * hgt, y0 + dy / 2 + dx * hgt],
                [x0 + 2 * dx / 3, y0 + 2 * dy / 3]);
@@ -112,9 +117,9 @@
   }
   const area = pts => { let a = 0; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a) / 2; };
 
-  // Размерность подобия: 2·(1/3)^D + 2·s^D = 1, где s = 1 / (6·cos θ)
+  // Размерность подобия: 2·(1/3)^D + 2·s^D = 1, где s = 1 / (6·|cos θ|)
   function dimension(ang) {
-    const sc = 1 / (6 * Math.cos(ang * Math.PI / 180));
+    const sc = 1 / (6 * Math.max(Math.abs(Math.cos(ang * Math.PI / 180)), 1e-3));
     const f = D => 2 * Math.pow(1 / 3, D) + 2 * Math.pow(sc, D) - 1;
     let lo = 0.5, hi = 40;
     for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2; f(mid) > 0 ? lo = mid : hi = mid; }
@@ -152,16 +157,18 @@
 
   function stats(cur) {
     const n = st.n, base = st.mode === "curve" ? 1 : 3;
-    const k = 2 / 3 + 1 / (3 * Math.cos(st.ang * Math.PI / 180));   // во сколько раз растёт длина за шаг
+    const cosA = Math.max(Math.abs(Math.cos(st.ang * Math.PI / 180)), 1e-3);
+    const k = 2 / 3 + 1 / (3 * cosA);   // во сколько раз растёт длина за шаг
     const D = dimension(st.ang);
+    const big = v => Math.abs(v) >= 1e6 ? v.toExponential(2) : F.fmt(v, 4);
     let html = `
       <span class="k">Отрезков</span><span class="v">${(base * Math.pow(4, n)).toLocaleString("ru-RU")}</span>
       <span class="k">Длина отрезка</span><span class="v">1/${Math.pow(3, n).toLocaleString("ru-RU")}${st.ang === 60 ? "" : " (средние иначе)"}</span>
       <span class="k">Длина за шаг растёт в</span><span class="v">${F.fmt(k, 4)} раза</span>
-      <span class="k">Длина всей линии</span><span class="v">${F.fmt(Math.pow(k, n), 3)} × исходной</span>`;
+      <span class="k">Длина всей линии</span><span class="v">${big(Math.pow(k, n))} × исходной</span>`;
     if (cur.closed) {
       const full = build(n, 1), a0 = area(start().pts);
-      html += `<span class="k">Площадь</span><span class="v">${F.fmt(area(full.pts) / a0, 4)} × треугольника</span>`;
+      html += `<span class="k">Площадь</span><span class="v">${big(area(full.pts) / a0)} × треугольника</span>`;
     }
     html += `<span class="k">Размерность</span><span class="v">${D > 2.0005 ? "> 2: зубцы накладываются" : F.fmt(D, 4)}</span>`;
     $("stats").innerHTML = html;

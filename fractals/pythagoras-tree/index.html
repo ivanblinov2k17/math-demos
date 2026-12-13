@@ -28,8 +28,9 @@
         <div class="slider"><div class="slider-row"><label for="depth">Ярусов n</label><output id="depthOut"></output></div>
           <input type="range" id="depth" min="0" max="14" step="1" value="10"></div>
         <div class="slider"><div class="slider-row"><label for="ang">Угол треугольника α</label><output id="angOut"></output></div>
-          <input type="range" id="ang" min="5" max="85" step="0.5" value="45"></div>
+          <input type="range" id="ang" min="0" max="180" step="0.5" value="45"></div>
         <div class="row" id="presets"></div>
+        <p class="hint">При α > 90° квадраты-ветки перекрываются: дерево продолжает строиться, но части накладываются друг на друга.</p>
       </div>
       <div class="group">
         <div class="row"><label for="paint">Раскраска</label><select id="paint"><option>Дерево</option><option>По ярусам</option><option>Осень</option><option>Контур</option></select></div>
@@ -46,10 +47,10 @@
     <div class="card">
       <h2>Что это</h2>
       <p>На верхней стороне квадрата строим прямоугольный треугольник, а на его катетах — два новых квадрата. На каждом из них повторяем то же самое. Квадраты становятся ветками, и вырастает дерево.</p>
-      <p>Угол α задаёт форму треугольника. Если сторона квадрата-ствола равна 1, катеты равны cos α и sin α. Поэтому по теореме Пифагора</p>
+      <p>Угол α задаёт форму треугольника. Если сторона квадрата-ствола равна 1, для острого угла α катеты равны cos α и sin α. Поэтому по теореме Пифагора</p>
       <span class="f">cos²α + sin²α = 1</span>
       <p>Два квадрата-ветки вместе всегда равны по площади квадрату под ними. Значит, у каждого яруса общая площадь такая же, как у ствола, сколько бы веток там ни было.</p>
-      <p>При α = 45° дерево симметрично. При других углах ветви закручиваются в спираль, будто дерево растёт на ветру.</p>
+      <p>При α = 45° дерево симметрично. При других углах ветви закручиваются в спираль, будто дерево растёт на ветру. При α > 90° ветви перекрываются, но построение продолжается.</p>
     </div>
     <div class="card">
       <h2>История</h2>
@@ -139,11 +140,12 @@
     const w = x1 - x0, h = y1 - y0;
     $("info").textContent = `габариты: ${F.fmt(w, 2)} × ${F.fmt(h, 2)} (сторона ствола = 1)`;
     const a = st.ang * Math.PI / 180;
+    const ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a));
     $("stats").innerHTML = `
       <span class="k">Квадратов</span><span class="v">${sq.length.toLocaleString("ru-RU")}</span>
-      <span class="k">Левая ветка: сторона cos α</span><span class="v">${F.fmt(Math.cos(a), 4)}</span>
-      <span class="k">Правая ветка: сторона sin α</span><span class="v">${F.fmt(Math.sin(a), 4)}</span>
-      <span class="k">cos²α + sin²α</span><span class="v">${F.fmt(Math.cos(a) ** 2 + Math.sin(a) ** 2, 4)}</span>
+      <span class="k">Левая ветка: сторона |cos α|</span><span class="v">${F.fmt(ca, 4)}</span>
+      <span class="k">Правая ветка: сторона |sin α|</span><span class="v">${F.fmt(sa, 4)}</span>
+      <span class="k">cos²α + sin²α</span><span class="v">${F.fmt(ca ** 2 + sa ** 2, 4)}</span>
       <span class="k">Площадь всех квадратов</span><span class="v">${st.depth + 1} × ствола</span>`;
   }
 
