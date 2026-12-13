@@ -20,6 +20,7 @@ fractals/fractal.css    общий стиль страниц раздела
 fractals/common.js      навигация между фракталами, палитры, помощники
 fractals/escape.js      WebGL-движок для множеств Мандельброта и Жюлиа
 fractals/ifs-view.js    игра хаоса с глубоким приближением (Серпинский, папоротник)
+fractals/newton/poly.js разбор многочлена и поиск корней для фрактала Ньютона
 fractals/<фрактал>/index.html
 ```
 
