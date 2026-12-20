@@ -51,11 +51,12 @@
 
       <div class="group">
         <p class="label">Формула и раскраска</p>
-        <div class="slider-row"><span>Степень p в z<sup>p</sup> + c</span><output id="powOut">2</output></div>
-        <div class="row" id="pows"></div>
+        <div class="slider"><div class="slider-row"><label for="pow">Степень p в z<sup>p</sup> + c</label>
+            <input class="num" id="powNum" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Степень p" value="2"></div>
+          <input type="range" id="pow" min="2" max="8" step="1" value="2"></div>
         <div class="slider"><div class="slider-row"><label for="iter">Число итераций</label>
             <input class="num" id="iterNum" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Число итераций" value="300"></div>
-          <input type="range" id="iter" min="50" max="2000" step="50" value="300"></div>
+          <input type="range" id="iter" min="1" max="2000" step="1" value="300"></div>
         <div class="row"><label for="palette">Палитра</label><select id="palette"></select></div>
         <div class="slider"><div class="slider-row"><label for="density">Частота полос</label>
             <input class="num" id="densityNum" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Частота полос" value="0.45"></div>
@@ -89,7 +90,7 @@
         <span>c = −2: отрезок [−2; 2]</span><span class="v">прямая</span>
         <span>c = −0,123 + 0,745i: «кролик Дуади»</span><span class="v">связно</span>
         <span>c = i: «дендрит», дерево без площади</span><span class="v">связно</span>
-        <span>c = 0,36 + 0,1i: «пыль Фату»</span><span class="v">не связно</span>
+        <span>c = 0,4 + 0,4i: «пыль Фату»</span><span class="v">не связно</span>
       </div>
       <p style="margin-top:10px">Кролик назван в честь Адриена Дуади, который вместе с Джоном Хаббардом построил большую часть современной теории этих множеств.</p>
     </div>
@@ -179,7 +180,7 @@
   }
 
   const PRESETS = [["Круг", 0, 0], ["Кролик Дуади", -0.1226, 0.7449], ["Дендрит", 0, 1], ["Сан-Марко", -0.75, 0],
-                   ["Спирали", -0.8, 0.156], ["Отрезок", -2, 0], ["Пыль Фату", 0.36, 0.1]];
+                   ["Спирали", -0.8, 0.156], ["Отрезок", -2, 0], ["Пыль Фату", 0.4, 0.4]];
   PRESETS.forEach(([n, a, b]) => {
     const btn = Object.assign(document.createElement("button"), { className: "btn", type: "button", textContent: n });
     btn.addEventListener("click", () => { stopOrbit(); if (s.pow !== 2) setPow(2); view.setView(0, 0, 1.5); setC(a, b); });
@@ -201,18 +202,12 @@
     orbitT = requestAnimationFrame(step);
   });
 
+  const powCtrl = F.bindSlider("pow", v => setPow(v));
   function setPow(p) {
-    s.pow = p; $("powOut").textContent = p; $("powTop").textContent = p;
-    $("pows").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.textContent === p)));
+    s.pow = p; powCtrl.sync(p); $("powTop").textContent = p;
     MAP.x0 = p === 2 ? -2.15 : -1.6; MAP.x1 = p === 2 ? 0.75 : 1.6;
     renderMap(); setC(s.c[0], s.c[1]);
   }
-  [2, 3, 4, 5].forEach(p => {
-    const b = Object.assign(document.createElement("button"), { className: "btn", type: "button", textContent: p });
-    b.setAttribute("aria-pressed", String(p === 2));
-    b.addEventListener("click", () => setPow(p));
-    $("pows").appendChild(b);
-  });
 
   Object.keys(F.PALETTES).forEach(n => $("palette").add(new Option(n, n)));
   $("palette").value = s.palette;
